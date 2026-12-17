@@ -23,13 +23,28 @@ Goal: collect all pearls. Jellyfish drift toward you; three stings end the run. 
 
 ## Build and run
 
-Install [ufbt](https://github.com/flipperdevices/flipperzero-ufbt) (`python -m pip install --user ufbt`), then in this folder:
+1. Check your firmware version (qFlipper Device information, or Flipper Settings > About) and pick the matching SDK. Official release firmware: `python -m ufbt update --channel=release`. Momentum or Unleashed: use that fork's SDK (see its docs).
+2. Install [ufbt](https://github.com/flipperdevices/flipperzero-ufbt) and build in this folder. Use `python -m ufbt`, because a `--user` install is often not on PATH on Windows (`py -m ufbt` also works):
 
 ```
-ufbt
+python -m pip install --user ufbt
+python -m ufbt update --channel=release
+python -m ufbt
 ```
 
-The result is `dist/reef_runner.fap`. With a Flipper connected by USB you can run `ufbt launch` yourself. It was compile-checked only, not run on a device.
+The result is `dist/reef_runner.fap`. `dist/` is gitignored, so you build it yourself. Install it either way:
+
+- With the Flipper connected by USB and qFlipper closed: `python -m ufbt launch`.
+- Or copy `dist/reef_runner.fap` to `SD Card/apps/Games/`. Start it from Apps > Games > Reef Runner.
+
+If the app will not start or reports an "API mismatch", rebuild against the SDK that matches your firmware. It was compile-checked only, not run on a device.
+
+## Test it on your Flipper
+
+- SD folder: `SD Card/apps/Games/` (the card is `/ext/` on the device).
+- Menu path: Apps > Games > Reef Runner.
+- Expect a HUD with pearls, score and health; `Reef cleared!` on a win, `Stung out!` on a loss.
+- Full steps: [Testing on a real Flipper: Reef Runner](../../docs/testing-on-device.md#reef-runner).
 
 ## Ideas for enhancements
 

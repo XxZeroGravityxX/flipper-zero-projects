@@ -1,5 +1,7 @@
 Filetype: IR signals file
 Version: 1
+# Format reference only - placeholder codes may still trigger some real NEC devices.
+# Aim only at your own device; prefer Infrared > Learn New Remote.
 # TEMPLATE ONLY. Address and command values are placeholders.
 # Replace with captures from YOUR OWN remotes (Infrared app > Learn New Remote).
 #

@@ -12,22 +12,36 @@ NFC tags store data as NDEF records. A URL record holds a URI prefix code (for e
 
 - `make_ndef_url.py`: dependency-free generator of a Flipper `.nfc` file (NTAG213 layout) for a URL you give it.
 - `own-page-ndef.nfc`: sample output for the placeholder `https://example.com/my-own-page`. Replace it with your own page.
+- `rickroll.nfc`: generated example tag that points to a well-known meme video (see below).
 
 ## Regenerate for your own URL
 
+Run from the repository root. Use `python3` on macOS and Linux; on Windows `python` or `py` also works. Always put the URL in quotes.
+
 ```
-python -I nfc/make_ndef_url.py https://your-own-page.example/test nfc/own-page-ndef.nfc
+python -I nfc/make_ndef_url.py "https://your-own-page.example/test" [outfile]
 ```
 
-Copy the file to `nfc/` on the Flipper SD card, then use NFC > Saved > your file > Emulate, and tap your own phone. The `.nfc` text format varies between firmware versions, so verify the result: read or emulate the tag and check the phone shows the right URL. If your firmware rejects the file, create an NTAG213 on the device (Add Manually), save it and compare headers.
+The default output file is `nfc/own-page-ndef.nfc` (next to the script). Pass a second argument to choose another file name.
+
+Copy the file to `SD Card/nfc/` on the Flipper, then use NFC > Saved > your file > Emulate, and tap your own phone. The `.nfc` text format varies between firmware versions, so verify the result: read or emulate the tag and check the phone shows the right URL. If your firmware rejects the file, create an NTAG213 on the device (Add Manually), save it and compare headers.
 
 ## Example: Rickroll tag
 
 `nfc/rickroll.nfc` is a generated example tag that points to a harmless meme URL (a classic rickroll video).
 
 ```bash
-python -I nfc/make_ndef_url.py https://www.youtube.com/watch?v=dQw4w9WgXcQ nfc/rickroll.nfc
+python -I nfc/make_ndef_url.py "https://www.youtube.com/watch?v=dQw4w9WgXcQ" nfc/rickroll.nfc
 ```
+
+Emulate only toward your own phone, or a friend's who has agreed to the joke.
+
+## Test it on your Flipper
+
+- SD folder: `SD Card/nfc/` (the card is `/ext/` on the device).
+- Menu path: NFC > Saved > your file > Emulate. Back stops emulation.
+- Safety: phone NFC on and unlocked; own phone or a consenting friend's only.
+- Full steps: [Testing on a real Flipper: NFC](../docs/testing-on-device.md#nfc-own-page-and-rickroll).
 
 ## Boundaries
 

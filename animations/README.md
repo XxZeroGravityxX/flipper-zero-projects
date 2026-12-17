@@ -11,13 +11,29 @@ Docs: [02 Firmware and UI](../docs/02-firmware-and-ui.md) | [Ethics and legal](.
 
 ## What you must supply
 
-The frame images are NOT included. Each animation needs 1-bit, 128x64 bitmap files named `frame_0.bm`, `frame_1.bm`, and so on, matching the `Passive frames` count and `Frames order` in `meta.txt`. Create them from black-and-white 128x64 PNGs with the conversion tooling documented in the [official firmware repository](https://github.com/flipperdevices/flipperzero-firmware) (its `assets` scripts) or the tooling of the community firmware you use. Check the current docs, since the format details and tools can change.
+The frame images are NOT included, so the sample pack cannot be tested until you add frames. You need the files `frame_0.bm` to `frame_{N-1}.bm`, where N = Passive frames + Active frames from `meta.txt` (every index used in `Frames order` must exist).
+
+How frames are made: draw 1-bit (black and white) 128x64 PNGs, then the firmware asset tooling compiles them into `.bm` files. Tooling details: check the current firmware docs (the `assets` scripts in the [official firmware repository](https://github.com/flipperdevices/flipperzero-firmware), or the tooling of the community firmware you use), since formats and tools can change.
 
 ## Install
 
-1. Back up your SD card with qFlipper.
-2. Place the finished folder (`meta.txt` plus all `frame_*.bm`) under `dolphin/<pack_name>/` on the SD card, using the same name you put in the manifest.
-3. Add the manifest entry to `dolphin/manifest.txt` (Momentum and other custom firmware also offer an asset-pack system under `asset_packs/`; follow that firmware's documentation). Official firmware may not load external animation packs, so test with a fork you have reviewed and keep an official-firmware recovery path.
+Per the firmware source, official firmware reads external animations from `SD Card/dolphin/` through `dolphin/manifest.txt` (verify on your firmware).
+
+1. Back up `SD Card/dolphin/` first: download it in the qFlipper File manager, or use Advanced controls > Backup.
+2. Copy the folder `sample_pack/` (with `meta.txt` and all `frame_*.bm`) into `SD Card/dolphin/`.
+3. Append only the entry block (the `Name` to `Weight` lines) of `sample_pack/manifest.txt` to the existing `SD Card/dolphin/manifest.txt`. Never add a second `Filetype` / `Version` header.
+4. Restart the Flipper and wait on the desktop; the animation plays depending on level and mood.
+
+Undo: if the desktop misbehaves, remove the appended entry and delete `SD Card/dolphin/sample_pack/` (or restore your backup). Firmware updates may overwrite `dolphin/` (unverified), so keep your copy in this repository.
+
+Momentum asset packs use `SD Card/asset_packs/<Pack>/Anims` instead (fork-specific, verify in that firmware's documentation). Keep an official-firmware recovery path.
+
+## Test it on your Flipper
+
+- SD folder: `SD Card/dolphin/` (plus one manifest entry). The card is `/ext/` on the device.
+- Where to look: the Flipper desktop (main screen), after a restart.
+- Safety: back up `dolphin/` first; one manifest header only; frames are required.
+- Full steps: [Testing on a real Flipper: Animations](../docs/testing-on-device.md#animations).
 
 ## Boundaries
 

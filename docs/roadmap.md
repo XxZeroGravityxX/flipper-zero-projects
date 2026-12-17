@@ -13,6 +13,8 @@ A phased plan from setup to defense projects. Each phase only moves to transmitt
 
 ## Phase 1: Benign and cosmetic
 
+On-device steps for every item (file locations, builds, safety checks): [testing-on-device.md](./testing-on-device.md).
+
 - [ ] Customize the display name and an asset pack ([02-firmware-and-ui.md](./02-firmware-and-ui.md#1-custom-firmware-and-ui-customization))
 - [ ] Install and play a retro game ([02-firmware-and-ui.md](./02-firmware-and-ui.md#3-retro-games-and-the-video-game-module))
 - [ ] Build the ultrasonic bat detector ([03-hardware-and-gpio.md](./03-hardware-and-gpio.md#2-gpio-sensors-bat-detector-and-geiger-counter))

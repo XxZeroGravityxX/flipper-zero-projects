@@ -2,7 +2,7 @@
 
 Docs index: [README.md](./README.md) | Ethics and legal: [ethics-and-legal.md](./ethics-and-legal.md) | Project overview: [../README.md](../README.md)
 
-This guide prepares your Flipper Zero and an isolated test bench so that every later experiment stays on your own equipment. Next: [01-software-and-payloads.md](./01-software-and-payloads.md) or the [roadmap](./roadmap.md).
+This guide prepares your Flipper Zero and an isolated test bench so that every later experiment stays on your own equipment. Next: [testing-on-device.md](./testing-on-device.md), [01-software-and-payloads.md](./01-software-and-payloads.md) or the [roadmap](./roadmap.md).
 
 ## Firmware options
 
@@ -28,16 +28,18 @@ This guide prepares your Flipper Zero and an isolated test bench so that every l
 | `nfc` | Saved tags and cards (.nfc) |
 | `badusb` | Ducky-script style payload files (.txt) |
 | `apps` | Installed apps (.fap) by category |
-| `dolphin` / `asset_packs` | Animations and asset packs (custom firmware) |
+| `dolphin` / `asset_packs` | Animations (`dolphin`, also used by official firmware) and asset packs (`asset_packs`, custom firmware) |
 
 Back up the whole card with qFlipper before changing firmware. Keep captures from your own gear in a clearly named folder and delete them when you are done.
 
 ## Installing apps (.fap)
 
 1. Browse the catalog at [docs.flipper.net/apps](https://docs.flipper.net/apps) or [Flipper Lab](https://lab.flipper.net).
-2. Install through the mobile app, Flipper Lab or qFlipper.
+2. Install catalog apps through the Flipper mobile app or Flipper Lab ([lab.flipper.net](https://lab.flipper.net)). qFlipper has no app catalog; it uploads files through its File manager (for example a `.fap` you built, to `apps/<Category>/`).
 3. Catalog manifests live in the [flipper-application-catalog](https://github.com/flipperdevices/flipper-application-catalog) repository, which you can read to see what an app is and where its source lives.
 4. Prefer apps with public source; read what they do before running them. Community lists such as [awesome-flipperzero](https://github.com/djsime1/awesome-flipperzero) and the [UberGuidoZ Flipper Playground](https://github.com/UberGuidoZ/Flipper) are useful starting points, but verify current maintenance before relying on any item.
+
+Ready to try the projects on your device? Follow [Testing on a real Flipper Zero](./testing-on-device.md).
 
 ## Building an isolated test bench
 

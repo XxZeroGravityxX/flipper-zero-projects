@@ -14,15 +14,23 @@ License: not verified here. Check the `LICENSE` file in the repository before yo
 
 ## Install options
 
-1. App catalog: look for a listing in the Flipper app catalog or [Flipper Lab](https://lab.flipper.net). Whether it is listed there is not verified.
-2. Build from source as an external app (`.fap`):
-   - Install [ufbt](https://github.com/flipperdevices/flipperzero-ufbt) (`python -m pip install --user ufbt`).
-   - Clone the repository, open the folder that contains `application.fam` and run `ufbt`. The `.fap` appears in `dist/`.
-   - With the Flipper connected by USB, `ufbt launch` builds, uploads and starts it.
+1. App catalog: Doom may be listed in the Flipper app catalog or [Flipper Lab](https://lab.flipper.net). Verify; it is not confirmed here.
+2. Build from source as an external app (`.fap`). Review the source and license first:
+   - Install [ufbt](https://github.com/flipperdevices/flipperzero-ufbt) (`python -m pip install --user ufbt`). Use `python -m ufbt` (or `py -m ufbt` on Windows), since a `--user` install is often not on PATH.
+   - Check your firmware version (qFlipper Device information, or Settings > About) and pick the matching SDK: `python -m ufbt update --channel=release` for official release firmware, or your fork's SDK for Momentum or Unleashed.
+   - Clone the repository, open the folder that contains `application.fam` and run `python -m ufbt`. The `.fap` appears in `dist/`.
+   - With the Flipper connected by USB and qFlipper closed, `python -m ufbt launch` builds, uploads and starts it. Or copy the `.fap` to `SD Card/apps/Games/` and start it from Apps > Games.
    - Alternative inside a firmware source tree: `./fbt fap_<appid>`. See [AppsOnSDCard.md](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/AppsOnSDCard.md).
 3. Custom firmware (for example Momentum or Unleashed) may ship it preinstalled. Not verified.
 
-Use an SDK version that matches your firmware; the port may need adjustments for newer APIs.
+Use an SDK version that matches your firmware; the port may need adjustments for newer APIs. If an older port will not start or shows an "API mismatch", rebuild it against the matching SDK.
+
+## Test it on your Flipper
+
+- SD folder: `SD Card/apps/Games/` (the card is `/ext/` on the device).
+- Menu path: Apps > Games > the Doom app.
+- Safety: this is a third-party app; read its source and license before building.
+- Full steps: [Testing on a real Flipper: Doom](../../docs/testing-on-device.md#doom-community-port).
 
 ## Controls
 

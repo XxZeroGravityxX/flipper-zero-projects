@@ -72,10 +72,13 @@ int32_t gpio_sensor_demo_app(void* p) {
     gui_add_view_port(gui, view_port, GuiLayerFullscreen);
 
     bool running = true;
-    bool last_level = false;
+    bool last_level = furi_hal_gpio_read(SENSOR_PIN);
+    app->state.level = last_level;
+    uint32_t last_update = furi_get_tick();
     InputEvent event;
 
     while(running) {
+        bool changed = false;
         // Short timeout doubles as the polling interval (about 1 ms).
         if(furi_message_queue_get(queue, &event, 1) == FuriStatusOk) {
             if(event.type == InputTypeShort && event.key == InputKeyBack) {
@@ -84,6 +87,7 @@ int32_t gpio_sensor_demo_app(void* p) {
                 furi_mutex_acquire(app->mutex, FuriWaitForever);
                 app->state.count = 0;
                 furi_mutex_release(app->mutex);
+                changed = true;
             }
         }
 
@@ -94,9 +98,14 @@ int32_t gpio_sensor_demo_app(void* p) {
             app->state.count++; // rising edge = one pulse
         }
         furi_mutex_release(app->mutex);
+        if(level != last_level) changed = true;
         last_level = level;
 
-        view_port_update(view_port);
+        // Redraw only on a change, or at most every 50 ms.
+        if(changed || (furi_get_tick() - last_update) >= 50) {
+            view_port_update(view_port);
+            last_update = furi_get_tick();
+        }
     }
 
     furi_hal_gpio_init(SENSOR_PIN, GpioModeAnalog, GpioPullNo, GpioSpeedLow);

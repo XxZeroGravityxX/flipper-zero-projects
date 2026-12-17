@@ -11,10 +11,26 @@ Docs: [01 Software and payloads](../../docs/01-software-and-payloads.md) | [Ethi
 
 ## Run it on your own machine
 
-1. Copy `benign-awareness-demo.txt` to `badusb/` on the Flipper SD card (qFlipper or a card reader).
-2. Plug the Flipper into a computer you own, ideally a spare or a VM host with nothing important open.
-3. On the Flipper open Bad USB, choose the file and run it.
-4. Watch Notepad open and the message appear. The script is Windows-oriented; the comments in the file explain how to adapt the launcher key for macOS or Linux.
+1. Copy `benign-awareness-demo.txt` to `SD Card/badusb/` on the Flipper (qFlipper File manager or a card reader), then close qFlipper.
+2. Set the keyboard layout before running. In Bad USB, select the file and press the left button (Layout). The default is US English. Match the layout to the keyboard layout of the computer you test on, or switch that computer to US temporarily. With a mismatch the typed characters come out garbled.
+3. Connect the USB cable to a computer you own, ideally a spare PC or a VM with nothing important open.
+4. On the Flipper: Main Menu > Bad USB > `benign-awareness-demo.txt`. Make sure it is in USB mode (the right button toggles USB and BLE), then press OK to run.
+5. Watch Notepad open and the message appear. The script is Windows-oriented; the comments in the file explain how to adapt the launcher key for macOS or Linux.
+
+To abort, unplug the cable.
+
+Platform notes:
+
+- macOS may show the Keyboard Setup Assistant the first time the Flipper connects. Close it.
+- Linux: `GUI r` may not open a run dialog on your desktop. Adapt the launcher keys.
+- BLE mode: turn on Settings > Bluetooth, pair the device named "BadUSB", and afterwards use Config > Remove Pairing on the Flipper and unpair it on the computer.
+
+## Test it on your Flipper
+
+- SD folder: `SD Card/badusb/` (the card is `/ext/` on the device).
+- Menu path: Main Menu > Bad USB > `benign-awareness-demo.txt`.
+- Safety: own test PC or VM only; unplug the cable to stop.
+- Full steps: [Testing on a real Flipper: BadUSB](../../docs/testing-on-device.md#badusb-demo).
 
 ## Boundaries
 

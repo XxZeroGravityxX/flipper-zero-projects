@@ -5,5 +5,5 @@ Name: sample_pack
 Min butthurt: 0
 Max butthurt: 14
 Min level: 1
-Max level: 30
+Max level: 3
 Weight: 3

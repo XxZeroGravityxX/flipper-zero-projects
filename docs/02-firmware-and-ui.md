@@ -106,14 +106,14 @@ BLE range is tens of meters in open air, which is why isolation is required. Und
 
 ### How it works
 
-Retro games such as a Doom port are installed as .fap apps from the catalog. The Video Game Module adds video output, extra buttons or sensors and an RP2040 that you can program.
+Retro games are installed as .fap apps, from the catalog or built yourself. A Doom port may be listed in the app catalog or Flipper Lab (verify; see [games/doom](../games/doom/README.md)). The Video Game Module adds video output, extra buttons or sensors and an RP2040 that you can program.
 
 ### Do it safely (lab)
 
 1. Install a game from [Flipper Lab](https://lab.flipper.net) or the [app catalog](https://docs.flipper.net/apps).
 2. Read the module documentation before connecting it.
 3. Run the examples provided by the official docs.
-4. Hands-on in this repository: a [guide to the community Doom port](../games/doom/) and [Reef Runner](../apps/reef_runner/), an original raycaster you can build with ufbt.
+4. Hands-on in this repository: a [guide to the community Doom port](../games/doom/) and [Reef Runner](../apps/reef_runner/), an original raycaster you can build with ufbt. Step-by-step on-device testing: [testing-on-device.md](./testing-on-device.md#reef-runner).
 
 ### Reach & possibilities
 

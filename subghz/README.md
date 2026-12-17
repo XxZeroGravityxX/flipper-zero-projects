@@ -12,7 +12,7 @@ Docs: [01 Software and payloads](../docs/01-software-and-payloads.md#3-sub-ghz-c
 
 ## Files
 
-- `templates/example-fixed-code.sub`: a well-formed `.sub` file with placeholder RAW timings. It is a template only. It contains no real captured code and will not operate any receiver. Real files must come from YOUR OWN devices.
+- `templates/example-fixed-code.sub`: a well-formed `.sub` file with placeholder RAW timings. It is a template only. It contains placeholder data, not a real captured code; still, never transmit templates. Real files must come from YOUR OWN devices.
 
 ## Capture from your own remote
 
@@ -20,6 +20,15 @@ Docs: [01 Software and payloads](../docs/01-software-and-payloads.md#3-sub-ghz-c
 2. Open Sub-GHz > Read (decoded) or Read RAW, set the remote's frequency, and press your own remote's button near the Flipper.
 3. Save the capture, inspect the waveform and decoded protocol.
 4. Replay only to your own receiver, in a controlled space, only where transmitting is permitted.
+
+When you edit a capture by hand, keep the comment lines (starting with `#`) above `RAW_Data`; they document where the data came from and what it is.
+
+## Test it on your Flipper
+
+- SD folder: your captures are saved in `SD Card/subghz/`; the template is reference only.
+- Menu path: Sub-GHz > Read / Read RAW, then Sub-GHz > Saved.
+- Safety: practice receive-only first; transmit only your own capture to your own receiver; never Send the template.
+- Full steps: [Testing on a real Flipper: Sub-GHz](../docs/testing-on-device.md#sub-ghz).
 
 ## Legality
 

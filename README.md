@@ -14,6 +14,7 @@ It is aimed at hobbyists and students who are new to the Flipper Zero and to RF 
 | [Docs index](docs/README.md) | Hub for all guides, with the recommended reading order. |
 | [Ethics and legal](docs/ethics-and-legal.md) | Authorized-use principles, the own-equipment rule, legal facts (jamming, computer misuse, Sub-GHz regions) and what this repo will not help with. |
 | [Lab setup](docs/lab-setup.md) | Firmware options, qFlipper, SD-card layout, installing apps, building an isolated test bench and a safety checklist. |
+| [Testing on a real Flipper](docs/testing-on-device.md) | Beginner step-by-step guide: where to put each file on the SD card, how to build the apps, and how to test every project safely. |
 | [01 Software and payloads](docs/01-software-and-payloads.md) | BadUSB/HID lab demo, NFC/NDEF tag emulation, Sub-GHz capture and replay of your own remotes, infrared decoding. |
 | [02 Firmware and UI](docs/02-firmware-and-ui.md) | Custom firmware trade-offs, cosmetic customization, BLE advertising research, retro games and the Video Game Module. |
 | [03 Hardware and GPIO](docs/03-hardware-and-gpio.md) | Wi-Fi/ESP32 beacon study, GPIO sensors (bat detector, Geiger counter), motion-controlled HID, IR emitter characterization. |
@@ -25,7 +26,7 @@ It is aimed at hobbyists and students who are new to the Flipper Zero and to RF 
 | Folder | What it contains |
 |---|---|
 | [payloads/badusb/](payloads/badusb/) | A harmless, labeled DuckyScript awareness demo for your own computer. |
-| [nfc/](nfc/) | Script and sample `.nfc` file for an NDEF URL tag pointing to your own page. |
+| [nfc/](nfc/) | Script, a sample `.nfc` file for your own page, and `rickroll.nfc`, a joke tag (emulate it only toward your own phone, or a friend's who agreed to the joke). |
 | [subghz/](subghz/) | Annotated `.sub` template and notes for capturing your own remotes. |
 | [infrared/](infrared/) | `.ir` template and notes for your own remotes and IRDB. |
 | [animations/](animations/) | Scaffold for a custom animation asset pack (cosmetic; frames supplied by you). |
@@ -37,7 +38,8 @@ It is aimed at hobbyists and students who are new to the Flipper Zero and to RF 
 
 1. Read [Ethics and legal](docs/ethics-and-legal.md).
 2. Follow [Lab setup](docs/lab-setup.md) to prepare your device and an isolated test bench.
-3. Work through the [Roadmap](docs/roadmap.md) in order.
+3. Try the projects on your device with [Testing on a real Flipper](docs/testing-on-device.md): it shows where each file goes and how to test safely.
+4. Work through the [Roadmap](docs/roadmap.md) in order.
 
 ## Hardware and firmware
 

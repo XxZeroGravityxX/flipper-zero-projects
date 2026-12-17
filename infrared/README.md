@@ -10,13 +10,20 @@ IR remotes modulate a carrier (typically about 38 kHz) with pulse timings. Commo
 
 ## Files
 
-- `templates/example-remote.ir`: a well-formed `.ir` file with two placeholder NEC buttons (`Power`, `Vol_up`). Values are placeholders. Capture your own to replace them.
+- `templates/example-remote.ir`: a well-formed `.ir` file with two placeholder NEC buttons (`Power`, `Vol_up`). Values are placeholders (NEC, address 00), but they may still trigger some real devices, so aim only at your own device. Prefer Learn New Remote and capture your own to replace them.
 
 ## Capture and build a remote
 
 1. On the Flipper open Infrared > Learn New Remote and point your own remote at the front.
 2. Press each button, name it, and save the remote.
 3. Build a universal remote for your own devices from your captures, or from the official [IRDB](https://github.com/flipperdevices/IRDB).
+
+## Test it on your Flipper
+
+- SD folder: `SD Card/infrared/` (the card is `/ext/` on the device).
+- Menu path: Infrared > Saved Remotes, or Infrared > Learn New Remote.
+- Safety: own remote and own device only; prefer Learn New Remote over the template.
+- Full steps: [Testing on a real Flipper: Infrared](../docs/testing-on-device.md#infrared).
 
 ## Etiquette and legality
 

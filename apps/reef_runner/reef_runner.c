@@ -202,7 +202,7 @@ static void game_tick(Game* g) {
             if(!g->invuln) {
                 g->invuln = INVULN_TICKS;
                 if(g->health) g->health--;
-                j->stun = 40; // sting, then the jellyfish backs off for a moment
+                j->stun = 40; // sting: this jellyfish freezes for 40 ticks; the player is invulnerable for INVULN_TICKS
             }
         } else if(d2 < 36.0f) {
             float inv = 0.7f * DT / sqrtf(d2);
@@ -504,19 +504,30 @@ int32_t reef_runner_app(void* p) {
 
     bool running = true;
     InputEvent event;
+    uint32_t next_tick = furi_get_tick() + TICK_MS;
     while(running) {
-        // The queue timeout paces the game at roughly 30 ticks per second.
-        if(furi_message_queue_get(queue, &event, TICK_MS) == FuriStatusOk) {
-            furi_mutex_acquire(app->mutex, FuriWaitForever);
-            running = handle_input(app, &event);
-            furi_mutex_release(app->mutex);
-        } else {
-            // Timeout: one game step (input events never speed the game up).
+        // Game steps run on elapsed time, so input events never delay or skip them.
+        uint32_t now = furi_get_tick();
+        if((int32_t)(now - next_tick) >= 0) {
             furi_mutex_acquire(app->mutex, FuriWaitForever);
             game_tick(&app->game);
             furi_mutex_release(app->mutex);
+            next_tick += TICK_MS;
+            // After a long stall, resynchronise instead of running a burst of ticks.
+            if((int32_t)(now - next_tick) > 4 * (int32_t)TICK_MS) next_tick = now + TICK_MS;
+            view_port_update(view_port);
+            now = furi_get_tick();
         }
-        view_port_update(view_port);
+        // Drain input until the next tick is due (short timeout, at most TICK_MS).
+        int32_t wait = (int32_t)(next_tick - now);
+        if(wait < 0) wait = 0;
+        if(wait > (int32_t)TICK_MS) wait = TICK_MS;
+        if(furi_message_queue_get(queue, &event, (uint32_t)wait) == FuriStatusOk) {
+            furi_mutex_acquire(app->mutex, FuriWaitForever);
+            running = handle_input(app, &event);
+            furi_mutex_release(app->mutex);
+            view_port_update(view_port);
+        }
     }
 
     gui_remove_view_port(gui, view_port);
