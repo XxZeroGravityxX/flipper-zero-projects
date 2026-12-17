@@ -132,7 +132,7 @@ Files: [nfc/](../nfc/)
 3. Copy `nfc/rickroll-landing.nfc` to `SD Card/nfc/`.
 4. On the Flipper open NFC > Saved > rickroll-landing > Emulate, and tap your phone.
 
-Expected: the phone offers or opens the github.io page, which shows the message and the video (tap play).
+Expected: the phone offers or opens the github.io page, which shows an animated dolphin and the message. Tap "Tap for your surprise" for an original tune (sound needs a tap and the phone not on silent; the iPhone ring/silent switch mutes Web Audio). The real video is further down and may show an ad first.
 
 **Expected result.** Android may open the link directly. iOS shows a notification banner you tap to open the link. The link is the URL you put in the file.
 
@@ -142,7 +142,7 @@ Expected: the phone offers or opens the github.io page, which shows the message 
 
 **Troubleshooting.** If the Flipper says it cannot load the file, the `.nfc` format may differ on your firmware. Create a tag with NFC > Add Manually > NTAG213 and save it. Compare its text header with the generated file (open both in a text editor) and report the difference so the generator can be fixed. If the phone does nothing, check that NFC is on and the screen is unlocked, and move the phone slowly over the back of the Flipper.
 
-Landing page: a 404 means Pages is not enabled or deployed yet, or the URL is wrong. If the video shows "unavailable" or an error, use the "Watch it on YouTube" link on the page. A local `file://` preview may not play the embed; test through the Pages URL.
+Landing page: a 404 means Pages is not enabled or deployed yet, or the URL is wrong. If the video shows "unavailable" or an error, use the "Watch it on YouTube" link on the page. A local `file://` preview may not play the embed; test through the Pages URL. No sound: phone on silent, volume down, or tap the button again.
 
 ### Sub-GHz
 

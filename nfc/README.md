@@ -14,7 +14,7 @@ NFC tags store data as NDEF records. A URL record holds a URI prefix code (for e
 - `own-page-ndef.nfc`: sample output for the placeholder `https://example.com/my-own-page`. Replace it with your own page.
 - `rickroll.nfc`: generated example tag that points to a well-known meme video (see below).
 - `rickroll-landing.nfc`: tag that points to your own GitHub Pages landing page with the video embedded (see below).
-- `landing/index.html`: the landing page itself (static HTML, no JavaScript).
+- `landing/index.html`: the landing page itself (single static file with one small inline script for the sound; no external assets).
 - `../.nojekyll` (repository root): empty file so GitHub Pages serves the files as-is.
 
 ## Regenerate for your own URL
@@ -41,7 +41,7 @@ Emulate only toward your own phone, or a friend's who has agreed to the joke.
 
 ## Rickroll landing page (GitHub Pages)
 
-This is your own transparent page: it shows a message ("You've been Rickrolled by my Flipper") and the embedded video. The phone shows your `github.io` address, not a hidden link.
+This is your own transparent page: it shows an animated pixel dolphin and the message "You've been Rickrolled by my Flipper". Tap the button for an original chiptune (sound needs a tap and a phone that is not on silent; the iPhone ring/silent switch mutes Web Audio). Further down, "Want the real thing?" embeds the real video (YouTube may show an ad first). The dolphin and the music are original; no copyrighted audio is hosted. The phone shows your `github.io` address, not a hidden link.
 
 Files: `nfc/landing/index.html`, `nfc/rickroll-landing.nfc`, `.nojekyll` (repository root).
 
@@ -51,11 +51,12 @@ Enable Pages:
 2. Under Build and deployment, set Source to "Deploy from a branch".
 3. Choose Branch `main`, folder `/ (root)`, then Save.
 4. Wait 1-2 minutes and check that the "pages build and deployment" run succeeds in the Actions tab.
-5. Open `https://xxzerogravityxx.github.io/flipper-zero-projects/nfc/landing/` on your phone first, and tap play.
+5. Open `https://xxzerogravityxx.github.io/flipper-zero-projects/nfc/landing/` on your phone first, and tap the "Tap for your surprise" button.
 
 Notes:
 
 - On a free plan Pages needs the repository to be public (private repositories need a paid plan). The page becomes public on the internet.
+- No sound: phone on silent, volume down, or the button was not tapped. Raise the volume and tap the button again.
 - If you fork or rename the repository, regenerate the tag with your own URL:
 
 ```bash
