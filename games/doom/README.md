@@ -23,14 +23,7 @@ License: not verified here. Check the `LICENSE` file in the repository before yo
    - Alternative inside a firmware source tree: `./fbt fap_<appid>`. See [AppsOnSDCard.md](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/AppsOnSDCard.md).
 3. Custom firmware (for example Momentum or Unleashed) may ship it preinstalled. Not verified.
 
-Use an SDK version that matches your firmware; the port may need adjustments for newer APIs. If an older port will not start or shows an "API mismatch", rebuild it against the matching SDK.
-
-## Test it on your Flipper
-
-- SD folder: `SD Card/apps/Games/` (the card is `/ext/` on the device).
-- Menu path: Apps > Games > the Doom app.
-- Safety: this is a third-party app; read its source and license before building.
-- Full steps: [Testing on a real Flipper: Doom](../../docs/testing-on-device.md#doom-community-port).
+Use an SDK version that matches your firmware; the port may need adjustments for newer APIs.
 
 ## Controls
 

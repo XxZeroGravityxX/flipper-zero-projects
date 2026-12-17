@@ -26,7 +26,7 @@ It is aimed at hobbyists and students who are new to the Flipper Zero and to RF 
 | Folder | What it contains |
 |---|---|
 | [payloads/badusb/](payloads/badusb/) | A harmless, labeled DuckyScript awareness demo for your own computer. |
-| [nfc/](nfc/) | Script, a sample `.nfc` file for your own page, and `rickroll.nfc`, a joke tag (emulate it only toward your own phone, or a friend's who agreed to the joke). |
+| [nfc/](nfc/) | Script, a sample `.nfc` file for your own page, `rickroll.nfc`, a joke tag, and `rickroll-landing.nfc` with its GitHub Pages landing page `nfc/landing/` (emulate it only toward your own phone, or a friend's who agreed to the joke). |
 | [subghz/](subghz/) | Annotated `.sub` template and notes for capturing your own remotes. |
 | [infrared/](infrared/) | `.ir` template and notes for your own remotes and IRDB. |
 | [animations/](animations/) | Scaffold for a custom animation asset pack (cosmetic; frames supplied by you). |
