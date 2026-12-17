@@ -21,6 +21,14 @@ python -I nfc/make_ndef_url.py https://your-own-page.example/test nfc/own-page-n
 
 Copy the file to `nfc/` on the Flipper SD card, then use NFC > Saved > your file > Emulate, and tap your own phone. The `.nfc` text format varies between firmware versions, so verify the result: read or emulate the tag and check the phone shows the right URL. If your firmware rejects the file, create an NTAG213 on the device (Add Manually), save it and compare headers.
 
+## Example: Rickroll tag
+
+`nfc/rickroll.nfc` is a generated example tag that points to a harmless meme URL (a classic rickroll video).
+
+```bash
+python -I nfc/make_ndef_url.py https://www.youtube.com/watch?v=dQw4w9WgXcQ nfc/rickroll.nfc
+```
+
 ## Boundaries
 
 - Only your own tag emulation, your own benign page and your own phone.

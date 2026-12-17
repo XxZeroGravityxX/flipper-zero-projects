@@ -20,7 +20,7 @@ Polling is fine for a demo and slow pulses. For fast or precise counting, switch
 
 ## Build
 
-This code has not been compiled in this repository, and SDK APIs may differ between versions. You need [ufbt](https://github.com/flipperdevices/flipperzero-ufbt), the micro Flipper build tool, matching your firmware.
+This code is compile-checked with ufbt against release SDK 1.5.1 (API 88.2); not yet tested on hardware. SDK APIs may differ between versions. You need [ufbt](https://github.com/flipperdevices/flipperzero-ufbt), the micro Flipper build tool, matching your firmware.
 
 ```
 python3 -m pip install --upgrade ufbt

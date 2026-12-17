@@ -113,6 +113,7 @@ Retro games such as a Doom port are installed as .fap apps from the catalog. The
 1. Install a game from [Flipper Lab](https://lab.flipper.net) or the [app catalog](https://docs.flipper.net/apps).
 2. Read the module documentation before connecting it.
 3. Run the examples provided by the official docs.
+4. Hands-on in this repository: a [guide to the community Doom port](../games/doom/) and [Reef Runner](../apps/reef_runner/), an original raycaster you can build with ufbt.
 
 ### Reach & possibilities
 

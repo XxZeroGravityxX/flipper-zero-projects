@@ -6,8 +6,8 @@
  * header pin as a digital input, counts rising edges by polling and shows the
  * level and the count.
  *
- * NOT compiled or tested in this repository. Build with ufbt against the SDK
- * that matches your firmware; API names can differ between SDK versions.
+ * Compile-checked with ufbt (release SDK 1.5.1); not tested on hardware. Build
+ * with an SDK that matches your firmware; API names can differ between versions.
  *
  * Hardware: use 3.3 V logic only. Never connect more than 3.3 V to a GPIO pin.
  * Pin used: gpio_ext_pc3 (header pin 7, labelled C3). Change SENSOR_PIN to suit.
