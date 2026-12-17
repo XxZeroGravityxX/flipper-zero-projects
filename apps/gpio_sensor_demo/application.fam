@@ -1,0 +1,9 @@
+App(
+    appid="gpio_sensor_demo",
+    name="GPIO Sensor Demo",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="gpio_sensor_demo_app",
+    stack_size=2 * 1024,
+    requires=["gui"],
+    fap_category="GPIO",
+)

@@ -1,0 +1,16 @@
+Filetype: IR signals file
+Version: 1
+# TEMPLATE ONLY. Address and command values are placeholders.
+# Replace with captures from YOUR OWN remotes (Infrared app > Learn New Remote).
+#
+name: Power
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 00 00 00 00
+#
+name: Vol_up
+type: parsed
+protocol: NEC
+address: 00 00 00 00
+command: 01 00 00 00

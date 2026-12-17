@@ -1,2 +1,50 @@
-# flipper-zero-projects
-Repository for some FlipperZero fun projects and tools.
+# Flipper Zero Projects: an RF and Embedded-Security Lab
+
+A personal lab repository documenting Flipper Zero projects for learning how RF, NFC, infrared, USB-HID, Bluetooth LE and Wi-Fi protocols work, and how to detect and defend against their abuse. Every experiment is written to be done responsibly: on your own equipment, in a controlled environment, with the goal of understanding and defending.
+
+It is aimed at hobbyists and students who are new to the Flipper Zero and to RF and embedded security.
+
+> **Responsible & authorized use only.**
+> Everything in this repository is for your own equipment, in a controlled or RF-isolated environment, for education and defense. Never use these techniques against devices, vehicles, networks or people you do not own or have written permission to test. Read [Ethics and legal](docs/ethics-and-legal.md) before anything else.
+
+## What's inside
+
+| Guide | What it covers |
+|---|---|
+| [Docs index](docs/README.md) | Hub for all guides, with the recommended reading order. |
+| [Ethics and legal](docs/ethics-and-legal.md) | Authorized-use principles, the own-equipment rule, legal facts (jamming, computer misuse, Sub-GHz regions) and what this repo will not help with. |
+| [Lab setup](docs/lab-setup.md) | Firmware options, qFlipper, SD-card layout, installing apps, building an isolated test bench and a safety checklist. |
+| [01 Software and payloads](docs/01-software-and-payloads.md) | BadUSB/HID lab demo, NFC/NDEF tag emulation, Sub-GHz capture and replay of your own remotes, infrared decoding. |
+| [02 Firmware and UI](docs/02-firmware-and-ui.md) | Custom firmware trade-offs, cosmetic customization, BLE advertising research, retro games and the Video Game Module. |
+| [03 Hardware and GPIO](docs/03-hardware-and-gpio.md) | Wi-Fi/ESP32 beacon study, GPIO sensors (bat detector, Geiger counter), motion-controlled HID, IR emitter characterization. |
+| [Defensive takeaways](docs/defensive-takeaways.md) | Matrix of each experiment, what an attacker could do, how to detect it and how to mitigate it, plus a blue-team toolkit. |
+| [Roadmap](docs/roadmap.md) | Phased learning plan with checkboxes, linked to the relevant guides. |
+
+## Project files
+
+| Folder | What it contains |
+|---|---|
+| [payloads/badusb/](payloads/badusb/) | A harmless, labeled DuckyScript awareness demo for your own computer. |
+| [nfc/](nfc/) | Script and sample `.nfc` file for an NDEF URL tag pointing to your own page. |
+| [subghz/](subghz/) | Annotated `.sub` template and notes for capturing your own remotes. |
+| [infrared/](infrared/) | `.ir` template and notes for your own remotes and IRDB. |
+| [animations/](animations/) | Scaffold for a custom animation asset pack (cosmetic; frames supplied by you). |
+| [apps/gpio_sensor_demo/](apps/gpio_sensor_demo/) | Minimal GPIO pulse-counter app skeleton, built with ufbt. |
+
+## Getting started
+
+1. Read [Ethics and legal](docs/ethics-and-legal.md).
+2. Follow [Lab setup](docs/lab-setup.md) to prepare your device and an isolated test bench.
+3. Work through the [Roadmap](docs/roadmap.md) in order.
+
+## Hardware and firmware
+
+- Flipper Zero: [flipper.net](https://flipper.net/), documentation at [docs.flipper.net/zero](https://docs.flipper.net/zero)
+- Official firmware (GPL-3.0): [flipperdevices/flipperzero-firmware](https://github.com/flipperdevices/flipperzero-firmware)
+- Desktop app: [qFlipper](https://github.com/flipperdevices/qFlipper)
+- Apps: [docs.flipper.net/apps](https://docs.flipper.net/apps) and [Flipper Lab](https://lab.flipper.net)
+- Optional add-ons: Video Game Module ([docs](https://docs.flipper.net/video-game-module)) and a Wi-Fi dev board (ESP32)
+
+Community firmware and apps are not affiliated with Flipper Devices. Verify their current maintenance status before relying on them.
+
+Nothing in this repository targets other people's devices.

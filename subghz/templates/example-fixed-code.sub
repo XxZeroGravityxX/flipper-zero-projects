@@ -1,0 +1,11 @@
+Filetype: Flipper SubGhz RAW File
+Version: 1
+# TEMPLATE ONLY. Values below are placeholders, not a real captured code.
+# Replace this file with a capture from YOUR OWN remote (Sub-GHz app > Read RAW).
+# Never store or share captures from other people's devices.
+Frequency: 433920000
+Preset: FuriHalSubGhzPresetOok650Async
+Protocol: RAW
+# Placeholder pulse timings in microseconds (positive = carrier on, negative = off).
+# Not a valid code for any real receiver.
+RAW_Data: 500 -500 500 -1000 1000 -500 500 -500 1000 -1000 500 -500 500 -1500

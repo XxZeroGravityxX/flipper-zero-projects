@@ -1,0 +1,20 @@
+REM Benign awareness demo - run ONLY on a computer you own or have written permission to test
+REM Purpose: show that a USB "keyboard" can type on its own. It only opens Notepad and types a message.
+REM It does not download, execute, change settings, exfiltrate or persist anything.
+REM Windows-oriented. For macOS replace "GUI r" with "GUI SPACE" (Spotlight) and type "TextEdit".
+REM For Linux use the key combination of your desktop's launcher (often "GUI") and your editor name.
+DELAY 2000
+GUI r
+DELAY 700
+STRING notepad
+ENTER
+DELAY 1500
+STRING Awareness demo: this text was typed by a USB device pretending to be a keyboard.
+ENTER
+STRING In these few seconds a real malicious payload could have acted without you noticing.
+ENTER
+ENTER
+STRING Protect yourself: lock your screen (Win+L) when you step away,
+ENTER
+STRING and restrict which USB HID devices your computers accept (device control / Group Policy).
+ENTER
