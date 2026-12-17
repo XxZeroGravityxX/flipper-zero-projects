@@ -17,6 +17,8 @@ Docs: [01 Software and payloads](../../docs/01-software-and-payloads.md) | [Ethi
 4. On the Flipper: Main Menu > Bad USB > `benign-awareness-demo.txt`. Make sure it is in USB mode (the right button toggles USB and BLE), then press OK to run.
 5. Watch Notepad open and the message appear. The script is Windows-oriented; the comments in the file explain how to adapt the launcher key for macOS or Linux.
 
+Button labels and menus differ between firmware versions. On newer firmware, Layout and the USB/BLE connection setting may sit under a Config menu; follow what your screen shows.
+
 To abort, unplug the cable.
 
 Platform notes:

@@ -40,6 +40,10 @@ PLACEHOLDER_UID = bytes([0x04, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66])
 
 def build_ndef_message(url: str) -> bytes:
     """Return a single short NDEF URI record (MB=ME=SR=1, TNF=well-known)."""
+    if not url or any(not 0x21 <= ord(ch) <= 0x7E for ch in url):
+        raise ValueError(
+            "URL must be printable ASCII without spaces; percent-encode other characters"
+        )
     code, rest = 0x00, url
     for prefix, prefix_code in URI_PREFIXES:
         if url.startswith(prefix):

@@ -113,6 +113,8 @@ static void try_move(float* x, float* y, float dx, float dy) {
 
 static void game_reset(Game* g) {
     memset(g, 0, sizeof(Game));
+    // Fill the depth buffer so a shot before the first frame is safe.
+    for(int i = 0; i < NUM_RAYS; i++) g->zbuf[i] = 100.0f;
     g->health = START_HEALTH;
     g->phase = PhasePlaying;
     for(int cy = 0; cy < MAP_H; cy++) {
@@ -490,8 +492,6 @@ int32_t reef_runner_app(void* p) {
     App* app = malloc(sizeof(App));
     app->mutex = furi_mutex_alloc(FuriMutexTypeNormal);
     game_reset(&app->game);
-    // Fill the depth buffer once so a shot before the first frame is safe.
-    for(int i = 0; i < NUM_RAYS; i++) app->game.zbuf[i] = 100.0f;
 
     FuriMessageQueue* queue = furi_message_queue_alloc(16, sizeof(InputEvent));
 

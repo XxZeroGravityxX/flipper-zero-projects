@@ -90,6 +90,8 @@ Files: [payloads/badusb/](../payloads/badusb/)
 6. Make sure it is in USB mode. The Right button toggles USB and BLE.
 7. Press OK to run.
 
+**Firmware note.** Button labels and menus differ between firmware versions. On newer firmware, Layout and the USB/BLE connection setting may sit under a Config menu; follow what your screen shows.
+
 **Platform notes**
 - Windows: the script uses `GUI r` to open Run, then opens Notepad.
 - macOS: a Keyboard Setup Assistant window may appear the first time. Close it.
@@ -290,5 +292,6 @@ These items are not yet proven on hardware. If you test them, please note the re
 - [ ] Reef Runner: the HUD fits the screen and the game speed feels right.
 - [ ] An animation pack with real frames plays on the desktop.
 - [ ] The GPIO Sensor Demo smoke test shows HIGH and LOW as described.
+- [ ] Bad USB button/menu names on your firmware (Layout, USB/BLE toggle, Config menu) match the BadUSB steps.
 
 Back to the [docs index](./README.md) or the [main README](../README.md).

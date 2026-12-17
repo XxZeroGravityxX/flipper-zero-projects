@@ -22,7 +22,7 @@ Run from the repository root. Use `python3` on macOS and Linux; on Windows `pyth
 python -I nfc/make_ndef_url.py "https://your-own-page.example/test" [outfile]
 ```
 
-The default output file is `nfc/own-page-ndef.nfc` (next to the script). Pass a second argument to choose another file name.
+The default output file is `nfc/own-page-ndef.nfc` (next to the script). Pass a second argument to choose another file name. The URL must be printable ASCII without spaces; percent-encode anything else (for example `%20` for a space), otherwise the script exits with an error and writes nothing.
 
 Copy the file to `SD Card/nfc/` on the Flipper, then use NFC > Saved > your file > Emulate, and tap your own phone. The `.nfc` text format varies between firmware versions, so verify the result: read or emulate the tag and check the phone shows the right URL. If your firmware rejects the file, create an NTAG213 on the device (Add Manually), save it and compare headers.
 
