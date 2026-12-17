@@ -44,16 +44,18 @@
   .dolphin {
     display: block;
     width: 240px;
-    height: 160px;
-    margin: 30px auto 0;
+    height: 105px;
+    margin: 60px auto 0;
     transform-origin: 50% 90%;
     animation: dance 1.2s ease-in-out infinite;
   }
   .party .dolphin { animation-duration: 0.45s; }
   .dolphin .b { fill: #4fa8ff; }
   .dolphin .d { fill: #1f4f9e; }
+  .dolphin .f { fill: #2f78d0; }
   .dolphin .w { fill: #e8f4ff; }
   .dolphin .e { fill: #14161f; }
+  .dolphin .h { fill: #ffffff; }
   .note {
     position: absolute;
     bottom: 100px;
@@ -99,6 +101,7 @@
   button.play:hover { background: #ffb15f; }
   button.play:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 3px; }
   button.play:disabled { background: #5a5f70; color: #f2f4fa; cursor: default; }
+  .credit { margin: 0.5rem 0 0; font-size: 0.8rem; color: rgba(242, 244, 250, 0.8); }
   #status { min-height: 1.5rem; margin: 0.6rem 0 0; font-size: 0.95rem; color: rgba(242, 244, 250, 0.8); }
 
   /* Real video */
@@ -141,64 +144,71 @@
     <span class="note n1" aria-hidden="true">♪</span>
     <span class="note n2" aria-hidden="true">♫</span>
     <span class="note n3" aria-hidden="true">♪</span>
-    <svg class="dolphin" viewBox="0 0 24 16" shape-rendering="crispEdges" role="img" aria-label="A dancing pixel-art cartoon dolphin">
-      <rect class="d" x="14" y="1" width="2" height="1"/>
-      <rect class="d" x="13" y="2" width="1" height="1"/>
-      <rect class="b" x="14" y="2" width="2" height="1"/>
-      <rect class="d" x="16" y="2" width="1" height="1"/>
-      <rect class="d" x="12" y="3" width="1" height="1"/>
-      <rect class="b" x="13" y="3" width="4" height="1"/>
-      <rect class="d" x="17" y="3" width="1" height="1"/>
-      <rect class="d" x="11" y="4" width="1" height="1"/>
-      <rect class="b" x="12" y="4" width="6" height="1"/>
-      <rect class="d" x="18" y="4" width="3" height="1"/>
-      <rect class="d" x="2" y="5" width="2" height="1"/>
-      <rect class="d" x="10" y="5" width="1" height="1"/>
-      <rect class="b" x="11" y="5" width="10" height="1"/>
-      <rect class="d" x="21" y="5" width="2" height="1"/>
-      <rect class="d" x="1" y="6" width="1" height="1"/>
-      <rect class="b" x="2" y="6" width="2" height="1"/>
-      <rect class="d" x="4" y="6" width="1" height="1"/>
-      <rect class="d" x="9" y="6" width="1" height="1"/>
-      <rect class="b" x="10" y="6" width="13" height="1"/>
-      <rect class="d" x="23" y="6" width="1" height="1"/>
-      <rect class="d" x="1" y="7" width="1" height="1"/>
-      <rect class="b" x="2" y="7" width="3" height="1"/>
-      <rect class="d" x="5" y="7" width="4" height="1"/>
-      <rect class="b" x="9" y="7" width="8" height="1"/>
-      <rect class="e" x="17" y="7" width="1" height="1"/>
-      <rect class="b" x="18" y="7" width="5" height="1"/>
-      <rect class="d" x="23" y="7" width="1" height="1"/>
-      <rect class="d" x="2" y="8" width="1" height="1"/>
-      <rect class="b" x="3" y="8" width="18" height="1"/>
-      <rect class="d" x="21" y="8" width="2" height="1"/>
-      <rect class="d" x="3" y="9" width="2" height="1"/>
-      <rect class="b" x="5" y="9" width="6" height="1"/>
-      <rect class="w" x="11" y="9" width="8" height="1"/>
-      <rect class="d" x="19" y="9" width="3" height="1"/>
+    <svg class="dolphin" viewBox="0 4 32 14" shape-rendering="crispEdges" role="img" aria-label="A dancing pixel-art cartoon dolphin">
+      <rect class="d" x="13" y="4" width="2" height="1"/>
+      <rect class="d" x="13" y="5" width="1" height="1"/>
+      <rect class="f" x="14" y="5" width="2" height="1"/>
+      <rect class="d" x="16" y="5" width="1" height="1"/>
+      <rect class="d" x="14" y="6" width="1" height="1"/>
+      <rect class="f" x="15" y="6" width="3" height="1"/>
+      <rect class="d" x="18" y="6" width="1" height="1"/>
+      <rect class="d" x="11" y="7" width="4" height="1"/>
+      <rect class="f" x="15" y="7" width="3" height="1"/>
+      <rect class="d" x="18" y="7" width="7" height="1"/>
+      <rect class="d" x="9" y="8" width="2" height="1"/>
+      <rect class="b" x="11" y="8" width="14" height="1"/>
+      <rect class="d" x="25" y="8" width="1" height="1"/>
+      <rect class="d" x="0" y="9" width="2" height="1"/>
+      <rect class="d" x="7" y="9" width="2" height="1"/>
+      <rect class="b" x="9" y="9" width="14" height="1"/>
+      <rect class="h" x="23" y="9" width="1" height="1"/>
+      <rect class="e" x="24" y="9" width="1" height="1"/>
+      <rect class="b" x="25" y="9" width="1" height="1"/>
+      <rect class="d" x="26" y="9" width="1" height="1"/>
+      <rect class="d" x="0" y="10" width="1" height="1"/>
+      <rect class="f" x="1" y="10" width="2" height="1"/>
+      <rect class="d" x="3" y="10" width="1" height="1"/>
       <rect class="d" x="5" y="10" width="2" height="1"/>
-      <rect class="b" x="7" y="10" width="3" height="1"/>
-      <rect class="w" x="10" y="10" width="9" height="1"/>
-      <rect class="d" x="19" y="10" width="1" height="1"/>
-      <rect class="d" x="6" y="11" width="3" height="1"/>
-      <rect class="b" x="9" y="11" width="2" height="1"/>
-      <rect class="w" x="11" y="11" width="6" height="1"/>
-      <rect class="d" x="17" y="11" width="2" height="1"/>
-      <rect class="d" x="7" y="12" width="1" height="1"/>
-      <rect class="b" x="8" y="12" width="2" height="1"/>
-      <rect class="d" x="10" y="12" width="7" height="1"/>
-      <rect class="d" x="6" y="13" width="1" height="1"/>
-      <rect class="b" x="7" y="13" width="2" height="1"/>
-      <rect class="d" x="9" y="13" width="1" height="1"/>
-      <rect class="d" x="12" y="13" width="1" height="1"/>
-      <rect class="b" x="13" y="13" width="2" height="1"/>
-      <rect class="d" x="15" y="13" width="1" height="1"/>
-      <rect class="d" x="6" y="14" width="3" height="1"/>
-      <rect class="d" x="13" y="14" width="2" height="1"/>
+      <rect class="b" x="7" y="10" width="16" height="1"/>
+      <rect class="e" x="23" y="10" width="2" height="1"/>
+      <rect class="b" x="25" y="10" width="1" height="1"/>
+      <rect class="d" x="26" y="10" width="6" height="1"/>
+      <rect class="d" x="1" y="11" width="1" height="1"/>
+      <rect class="f" x="2" y="11" width="2" height="1"/>
+      <rect class="d" x="4" y="11" width="1" height="1"/>
+      <rect class="b" x="5" y="11" width="26" height="1"/>
+      <rect class="d" x="31" y="11" width="1" height="1"/>
+      <rect class="d" x="2" y="12" width="1" height="1"/>
+      <rect class="b" x="3" y="12" width="4" height="1"/>
+      <rect class="w" x="7" y="12" width="19" height="1"/>
+      <rect class="d" x="26" y="12" width="6" height="1"/>
+      <rect class="d" x="1" y="13" width="1" height="1"/>
+      <rect class="f" x="2" y="13" width="2" height="1"/>
+      <rect class="d" x="4" y="13" width="3" height="1"/>
+      <rect class="w" x="7" y="13" width="17" height="1"/>
+      <rect class="d" x="24" y="13" width="2" height="1"/>
+      <rect class="d" x="0" y="14" width="1" height="1"/>
+      <rect class="f" x="1" y="14" width="2" height="1"/>
+      <rect class="d" x="3" y="14" width="1" height="1"/>
+      <rect class="d" x="7" y="14" width="12" height="1"/>
+      <rect class="f" x="19" y="14" width="3" height="1"/>
+      <rect class="d" x="22" y="14" width="2" height="1"/>
+      <rect class="d" x="0" y="15" width="2" height="1"/>
+      <rect class="d" x="17" y="15" width="1" height="1"/>
+      <rect class="f" x="18" y="15" width="3" height="1"/>
+      <rect class="d" x="21" y="15" width="1" height="1"/>
+      <rect class="d" x="16" y="16" width="1" height="1"/>
+      <rect class="f" x="17" y="16" width="3" height="1"/>
+      <rect class="d" x="20" y="16" width="1" height="1"/>
+      <rect class="d" x="16" y="17" width="5" height="1"/>
     </svg>
   </div>
 
+  <audio id="tune" src="tune.mp3" preload="auto"></audio>
   <button type="button" class="play" id="play">▶ Tap for your surprise</button>
+  <!-- Cover credit for nfc/landing/tune.mp3 (CC BY-NC-SA 3.0, unmodified). If you replace the
+       cover, update the title, author, license and links exactly as the new license requires. -->
+  <p id="credit" class="credit">Tune: <a href="https://soundcloud.com/chipsncellos/never-gonna-give-you-up-astley-mega-man-style-8bit-remix" rel="noopener">"Never Gonna Give You Up (Astley) - Mega Man Style 8Bit Remix"</a> by Chips 'N Cellos, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" rel="noopener">CC BY-NC-SA 3.0</a> (<a href="https://archive.org/details/soundcloud-980363293" rel="noopener">archive.org copy</a>). Unmodified. Song by Stock Aitken Waterman, performed originally by Rick Astley.</p>
   <p id="status" role="status" aria-live="polite"></p>
 
   <section class="real">
@@ -212,13 +222,15 @@
 </main>
 <footer>
   <p>Opened from a Flipper Zero NFC tag. Harmless joke — this page collects no data.</p>
-  <p>Music and dolphin are original; the video belongs to its rights holders.</p>
+  <p>Dolphin and fallback tune are original. Any cover is credited above. The video belongs to its rights holders.</p>
+  <p>Not affiliated with Flipper Devices.</p>
 </footer>
 <script>
 (function () {
   var btn = document.getElementById("play");
   var stage = document.getElementById("stage");
   var status = document.getElementById("status");
+  var tune = document.getElementById("tune");
   var LABEL = "▶ Tap for your surprise";
   var STEP = 0.2; // seconds per step
   // original melody: [midi note, length in steps], 12 bars of 4 steps (C major)
@@ -233,6 +245,10 @@
   // original bassline: one root note per bar
   var BASS = [48,41,43,48, 45,41,43,48, 48,41,43,48];
   var ctx = null, master = null, voices = [], timer = null, playing = false;
+  var mode = null;          // "file" or "synth" while playing
+  var fileFailed = false;   // true once tune.mp3 could not be played
+  var token = 0;            // invalidates stale play() promises
+  var gest = false;         // current file start came from a user gesture
 
   function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
@@ -252,25 +268,31 @@
   }
 
   function cleanup() {
+    token++;
     if (timer) { clearTimeout(timer); timer = null; }
     voices.forEach(function (v) {
       try { v.o.stop(); } catch (e) {}
       try { v.o.disconnect(); v.g.disconnect(); } catch (e) {}
     });
     voices = [];
+    if (mode === "file") {
+      try { tune.pause(); } catch (e) {}
+      try { tune.currentTime = 0; } catch (e) {}
+    }
+    mode = null;
     playing = false;
     stage.classList.remove("party");
     btn.textContent = LABEL;
     status.textContent = "";
   }
 
-  function start() {
+  function startSynth() {
     if (!ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) {
+        cleanup();
         btn.textContent = "Sound not supported";
         btn.disabled = true;
-        status.textContent = "";
         return;
       }
       ctx = new AC();
@@ -288,16 +310,114 @@
     BASS.forEach(function (m, i) {
       tone("triangle", m, t + i * 4 * STEP, 4 * STEP * 0.9, 0.9);
     });
+    mode = "synth";
     playing = true;
     stage.classList.add("party");
     btn.textContent = "■ Stop";
-    status.textContent = "Playing";
+    status.textContent = "Playing the original tune (no cover added yet)";
     timer = setTimeout(cleanup, (pos * STEP + 0.6) * 1000);
   }
 
-  btn.addEventListener("click", function () {
-    if (playing) { cleanup(); } else { start(); }
+  // First-interaction fallback: while waiting, the next tap, touch or key press starts the music.
+  var EVENTS = ["pointerdown", "touchstart", "keydown"];
+  var armed = false;
+
+  function onGesture(e) {
+    // A press on the button is handled by its click handler (avoids a double start).
+    if (e && e.target && btn.contains(e.target)) { return; }
+    disarm();
+    begin(true);
+  }
+
+  function arm() {
+    if (armed) { return; }
+    armed = true;
+    EVENTS.forEach(function (n) { document.addEventListener(n, onGesture, { passive: true }); });
+  }
+
+  function disarm() {
+    if (!armed) { return; }
+    armed = false;
+    EVENTS.forEach(function (n) { document.removeEventListener(n, onGesture, { passive: true }); });
+  }
+
+  // Start whichever source is usable; ignored while already playing or starting.
+  function begin(gesture) {
+    if (playing) { return; }
+    if (fileFailed) {
+      if (gesture) { startSynth(); } else { waitForGesture("Tap to play"); }
+    } else {
+      startFile(gesture);
+    }
+  }
+
+  function waitForGesture(message) {
+    cleanup();
+    status.textContent = message;
+    arm();
+  }
+
+  // Cover file failed to load or play: use the original tune, but only from a user gesture.
+  function fileFailure(my) {
+    if (my !== token) { return; }
+    fileFailed = true;
+    if (gest) { cleanup(); startSynth(); } else { waitForGesture("Tap to play"); }
+  }
+
+  function startFile(gesture) {
+    if (playing) { return; }
+    gest = !!gesture;
+    var my = ++token;
+    mode = "file";
+    playing = true;
+    btn.textContent = "■ Stop";
+    status.textContent = "Loading…";
+    var p;
+    try { p = tune.play(); } catch (e) { fileFailure(my); return; }
+    if (p && p.then) {
+      p.then(function () {
+        if (my !== token) { return; }
+        stage.classList.add("party");
+        status.textContent = "Playing…";
+      }, function (e) {
+        if (e && e.name === "AbortError") { return; }
+        if (e && e.name === "NotAllowedError") {
+          // Autoplay blocked: wait for the first interaction, no synth fallback.
+          if (my === token) { waitForGesture("Tap anywhere to start the music 🎵"); }
+          return;
+        }
+        fileFailure(my);
+      });
+    } else {
+      stage.classList.add("party");
+      status.textContent = "Playing…";
+    }
+  }
+
+  tune.addEventListener("error", function () {
+    if (mode === "file") { fileFailure(token); } else { fileFailed = true; }
   });
+  tune.addEventListener("ended", function () {
+    if (mode === "file") { cleanup(); }
+  });
+
+  btn.addEventListener("click", function () {
+    if (playing) {
+      disarm(); // explicit Stop: do not auto-restart on the next interaction
+      cleanup();
+    } else {
+      disarm();
+      begin(true);
+    }
+  });
+
+  // Best-effort autoplay once the page is ready.
+  function autoplay() { begin(false); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", autoplay);
+  } else {
+    autoplay();
+  }
 })();
 </script>
 </body>

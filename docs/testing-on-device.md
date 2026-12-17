@@ -132,7 +132,9 @@ Files: [nfc/](../nfc/)
 3. Copy `nfc/rickroll-landing.nfc` to `SD Card/nfc/`.
 4. On the Flipper open NFC > Saved > rickroll-landing > Emulate, and tap your phone.
 
-Expected: the phone offers or opens the github.io page, which shows an animated dolphin and the message. Tap "Tap for your surprise" for an original tune (sound needs a tap and the phone not on silent; the iPhone ring/silent switch mutes Web Audio). The real video is further down and may show an ad first.
+Expected: the phone offers or opens the github.io page, which shows an animated dolphin and the message. The page tries to play the cover automatically. Most phones block sound until you touch the page, so the first tap or scroll starts it; the Stop button turns it off. The mp3 (about 2.7 MB) now loads when the page opens. It plays the included 8-bit cover (Chips 'N Cellos, CC BY-NC-SA 3.0, credited under the button) and falls back to the original tune, with the status "Playing the original tune (no cover added yet)", only if `tune.mp3` fails to load (sound needs a tap and the phone not on silent; the iPhone ring/silent switch mutes Web Audio). The real video is further down and may show an ad first.
+
+To replace the tune, see [nfc/README.md](../nfc/README.md#add-your-own-rickroll-cover-optional); the credit line is already visible, so edit it.
 
 **Expected result.** Android may open the link directly. iOS shows a notification banner you tap to open the link. The link is the URL you put in the file.
 

@@ -15,6 +15,7 @@ NFC tags store data as NDEF records. A URL record holds a URI prefix code (for e
 - `rickroll.nfc`: generated example tag that points to a well-known meme video (see below).
 - `rickroll-landing.nfc`: tag that points to your own GitHub Pages landing page with the video embedded (see below).
 - `landing/index.html`: the landing page itself (single static file with one small inline script for the sound; no external assets).
+- `landing/tune.mp3`: the tune the page plays, an unmodified third-party cover ("Never Gonna Give You Up (Astley) - Mega Man Style 8Bit Remix" by Chips 'N Cellos, CC BY-NC-SA 3.0, credited on the page). The license allows non-commercial use only, so keep the page non-commercial.
 - `../.nojekyll` (repository root): empty file so GitHub Pages serves the files as-is.
 
 ## Regenerate for your own URL
@@ -41,7 +42,7 @@ Emulate only toward your own phone, or a friend's who has agreed to the joke.
 
 ## Rickroll landing page (GitHub Pages)
 
-This is your own transparent page: it shows an animated pixel dolphin and the message "You've been Rickrolled by my Flipper". Tap the button for an original chiptune (sound needs a tap and a phone that is not on silent; the iPhone ring/silent switch mutes Web Audio). Further down, "Want the real thing?" embeds the real video (YouTube may show an ad first). The dolphin and the music are original; no copyrighted audio is hosted. The phone shows your `github.io` address, not a hidden link.
+This is your own transparent page: it shows an animated pixel dolphin and the message "You've been Rickrolled by my Flipper". The page tries to play the credited cover in `landing/tune.mp3` automatically (see below). Most phones block sound until you touch the page, so the first tap or scroll starts it; the Stop button turns it off. If the file cannot be played, an original chiptune plays instead (sound needs a phone that is not on silent; the iPhone ring/silent switch mutes Web Audio). The mp3 (about 2.7 MB) now loads when the page opens. Further down, "Want the real thing?" embeds the real video (YouTube may show an ad first). The dolphin and the fallback tune are original; the cover is a third-party work used under its license (CC BY-NC-SA 3.0). The phone shows your `github.io` address, not a hidden link.
 
 Files: `nfc/landing/index.html`, `nfc/rickroll-landing.nfc`, `.nojekyll` (repository root).
 
@@ -64,6 +65,19 @@ python -I nfc/make_ndef_url.py "https://<your-user>.github.io/<your-repo>/nfc/la
 ```
 
 Emulate only toward your own phone, or a friend's who has agreed to the joke.
+
+### Add your own Rickroll cover (optional)
+
+A cover is already added (`nfc/landing/tune.mp3`, credited in the page's credit line, CC BY-NC-SA 3.0, non-commercial use only). To replace it, follow the steps below; the credit line is already visible, so edit its title, author, license and links instead of unhiding it.
+
+- Use only a cover whose author explicitly allows reuse (for example CC BY or CC0), and download it only from where the author offers it.
+- Caveat: the cover's license covers the arrangement or recording, but the song's composition belongs to its writers. Publishing any cover therefore carries some copyright risk, which you accept.
+- Keep it short and small: MP3, ideally under 2 MB.
+- Save it as `nfc/landing/tune.mp3`.
+- In `nfc/landing/index.html` edit the credit line (title, author, license, link).
+- Commit and push both files.
+
+If `tune.mp3` is missing or cannot be played, the page plays the original fallback tune and the status line says so.
 
 ## Test it on your Flipper
 
