@@ -1,0 +1,34 @@
+# GhostESP BLE commands: SAFE, REFERENCE ONLY
+#
+# These are commands you TYPE into the Ghost ESP app console or a UART
+# terminal (115200 baud). They are not auto-executed by anything here.
+# Educational purposes only. Use only on your own devices.
+# Command names and syntax vary by firmware version: send `help` and
+# confirm each command on your build before relying on it.
+
+# --- Core ---
+help          # list the commands your firmware supports
+stop          # stop the current activity
+version       # firmware version
+
+# --- Passive BLE discovery (listen only) ---
+blescan       # scan for nearby BLE advertisements
+bledetect     # detect nearby BLE devices
+listadv       # list the advertisements seen
+listflippers  # list nearby Flipper devices seen advertising
+listairtags   # list nearby tracker tags seen advertising
+
+# --- Borderline: your own devices ONLY ---
+listgatt      # these actively CONNECT to a device to read its services,
+enumgatt      # so use them only on a BLE device you own
+
+# =====================================================================
+# DO NOT USE: disruptive or illegal against anything you do not own
+# =====================================================================
+# The firmware has commands in these families. They are named here only
+# so you can recognise and avoid them. No usage is given on purpose.
+#   - BLE advertisement spam (blespam)
+#   - BLE spoofing, including tracker-tag spoofing (spoofairtag)
+#   - HID injection (badusb, usbkbd)
+# Transmitting spam or spoofed advertisements at other people's devices
+# can disrupt them and may be illegal. See docs/ethics-and-legal.md.

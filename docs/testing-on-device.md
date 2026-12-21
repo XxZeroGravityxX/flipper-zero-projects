@@ -54,6 +54,7 @@ Catalog apps (for example a Doom port, if it is listed) are installed with the F
 | `animations/sample_pack/` | `SD Card/dolphin/` (plus one manifest entry) | Shown on the desktop (main screen) |
 | built `gpio_sensor_demo.fap` | `SD Card/apps/GPIO/` | Apps > GPIO |
 | built `reef_runner.fap` | `SD Card/apps/Games/` | Apps > Games |
+| `gpio/esp32c3-ghostesp/commands/*` | Not copied: reference notes to read while typing commands | Apps > GPIO > Ghost ESP (catalog app) |
 
 ### Build the apps with ufbt
 
@@ -142,7 +143,7 @@ To replace the tune, see [nfc/README.md](../nfc/README.md#add-your-own-rickroll-
 
 **Stop / undo.** Press Back on the Flipper. Delete the saved file from NFC > Saved if you no longer want it.
 
-**Troubleshooting.** If the Flipper says it cannot load the file, the `.nfc` format may differ on your firmware. Create a tag with NFC > Add Manually > NTAG213 and save it. Compare its text header with the generated file (open both in a text editor) and report the difference so the generator can be fixed. If the phone does nothing, check that NFC is on and the screen is unlocked, and move the phone slowly over the back of the Flipper.
+**Troubleshooting.** If the Flipper says it cannot load the file, the `.nfc` format may differ on your firmware. Create a tag with NFC > Add Manually > Mifare Classic and save it. Compare its text header with the generated file (open both in a text editor) and report the difference so the generator can be fixed. If the phone does nothing, check that NFC is on and the screen is unlocked, and move the phone slowly over the back of the Flipper.
 
 Landing page: a 404 means Pages is not enabled or deployed yet, or the URL is wrong. If the video shows "unavailable" or an error, use the "Watch it on YouTube" link on the page. A local `file://` preview may not play the embed; test through the Pages URL. No sound: phone on silent, volume down, or tap the button again.
 
@@ -283,6 +284,33 @@ Files: [games/doom/](../games/doom/) (a guide only, no code)
 
 **Troubleshooting.** App will not start: API mismatch. Rebuild against your firmware's SDK, or the port may need code changes for newer APIs.
 
+### ESP32-C3 + GhostESP
+
+Files: [gpio/esp32c3-ghostesp/](../gpio/esp32c3-ghostesp/)
+
+Educational purposes only. Own equipment and an isolated network only. This section has not been verified on hardware.
+
+**Prerequisites**
+- Your own ESP32-C3 board flashed with GhostESP (see [the project README](../gpio/esp32c3-ghostesp/README.md)) and three jumper wires.
+- The "Ghost ESP" app installed from the Flipper catalog, or a sideloaded `.fap`.
+- An isolated router or hotspot you own, and your own BLE devices.
+
+**Steps**
+1. Wire TX, RX and GND as in the project README. Power the ESP32-C3 from its own USB cable. Verify the pins on your board.
+2. Start the app: Applications > GPIO > Ghost ESP.
+3. Send `help` and check which commands your firmware lists.
+4. Run a passive scan from [commands/wifi-scan-safe.txt](../gpio/esp32c3-ghostesp/commands/wifi-scan-safe.txt), for example `scanap` then `list`.
+5. Run a passive BLE scan from [commands/ble-scan-safe.txt](../gpio/esp32c3-ghostesp/commands/ble-scan-safe.txt), for example `blescan`.
+6. Send `stop` when done.
+
+**Expected result.** Your own SSID shows up in the Wi-Fi list, and your own BLE devices in the BLE list. Not yet verified on hardware.
+
+**Safety check.** Only the passive commands from the command files. Nothing is wired to 5 V. Nobody else's network or device is the target.
+
+**Stop / undo.** Send `stop`, press Back, and unplug the wires and the USB cable.
+
+**Troubleshooting.** No reply: TX and RX swapped, wrong ESP pins for your board, different baud rate, or the app is not connected. Unknown command: names vary by version, so use `help`.
+
 ## Step 3: Troubleshooting
 
 | Symptom | Likely cause | Fix |
@@ -290,7 +318,7 @@ Files: [games/doom/](../games/doom/) (a guide only, no code)
 | File not shown in the menu | Wrong folder or extension | Check the table in Step 1. Use `.txt` for Bad USB, `.nfc`, `.sub`, `.ir`, `.fap` |
 | App will not start, or an API mismatch message | The `.fap` was built for a different firmware | Rebuild with `python -m ufbt update --channel=release` (or your fork's SDK), then `python -m ufbt` |
 | Bad USB text is garbled | Keyboard layout mismatch | Set the layout on the Flipper (Left button) or switch the PC to US |
-| NFC "can't load" | `.nfc` format differs on your firmware | Compare with a tag from NFC > Add Manually > NTAG213 and report the difference |
+| NFC "can't load" | `.nfc` format differs on your firmware | Compare with a tag from NFC > Add Manually > Mifare Classic and report the difference |
 | qFlipper says the device is busy, or `ufbt launch` fails | Two programs share the USB connection | Close qFlipper before Bad USB or `ufbt launch` |
 | `ufbt` not found | `--user` install not on PATH | Use `python -m ufbt` or `py -m ufbt` |
 | Desktop misbehaves after an animation install | Bad manifest or missing frames | Remove the entry and folder, or restore the backup |
@@ -300,7 +328,7 @@ Files: [games/doom/](../games/doom/) (a guide only, no code)
 These items are not yet proven on hardware. If you test them, please note the result.
 
 - [ ] The generated `.nfc` files load on your firmware and the phone opens the right URL.
-- [ ] The ATQA byte order in the generated `.nfc` file matches what a saved NTAG213 shows.
+- [ ] The block 0 bytes (UID, BCC, SAK, ATQA order) in the generated `.nfc` file match what a saved Mifare Classic 1K shows.
 - [ ] Reef Runner: the HUD fits the screen and the game speed feels right.
 - [ ] An animation pack with real frames plays on the desktop.
 - [ ] The GPIO Sensor Demo smoke test shows HIGH and LOW as described.
