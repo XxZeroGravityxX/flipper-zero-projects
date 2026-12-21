@@ -10,7 +10,7 @@ NFC tags store data as NDEF records. A URL record holds a URI prefix code (for e
 
 ## Files
 
-- `make_ndef_url.py`: dependency-free generator of a Flipper `.nfc` file (NTAG213 layout) for a URL you give it.
+- `make_ndef_url.py`: dependency-free generator of a Flipper `.nfc` file (Mifare Classic 1K layout) for a URL you give it.
 - `own-page-ndef.nfc`: sample output for the placeholder `https://example.com/my-own-page`. Replace it with your own page.
 - `rickroll.nfc`: generated example tag that points to a well-known meme video (see below).
 - `rickroll-landing.nfc`: tag that points to your own GitHub Pages landing page with the video embedded (see below).
@@ -28,7 +28,7 @@ python -I nfc/make_ndef_url.py "https://your-own-page.example/test" [outfile]
 
 The default output file is `nfc/own-page-ndef.nfc` (next to the script). Pass a second argument to choose another file name. The URL must be printable ASCII without spaces; percent-encode anything else (for example `%20` for a space), otherwise the script exits with an error and writes nothing.
 
-Copy the file to `SD Card/nfc/` on the Flipper, then use NFC > Saved > your file > Emulate, and tap your own phone. The `.nfc` text format varies between firmware versions, so verify the result: read or emulate the tag and check the phone shows the right URL. If your firmware rejects the file, create an NTAG213 on the device (Add Manually), save it and compare headers.
+Copy the file to `SD Card/nfc/` on the Flipper, then use NFC > Saved > your file > Emulate, and tap your own phone. The `.nfc` text format varies between firmware versions, so verify the result: read or emulate the tag and check the phone shows the right URL. If your firmware rejects the file, create a Mifare Classic 1K on the device (Add Manually), save it and compare headers.
 
 ## Example: Rickroll tag
 

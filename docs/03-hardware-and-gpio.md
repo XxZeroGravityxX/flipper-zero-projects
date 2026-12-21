@@ -16,7 +16,7 @@ Hands-on files: [GPIO sensor demo app](../apps/gpio_sensor_demo/).
 
 ### How it works
 
-An ESP32 Wi-Fi dev board attaches to the Flipper's GPIO. Firmware such as [ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder) can scan and send management frames. Marauder on ESP-IDF cannot transmit deauthentication frames. Alternatives such as GhostESP exist; the original [Ghost_ESP](https://github.com/Spooks4576/Ghost_ESP) is reportedly paused, so verify maintenance status.
+An ESP32 Wi-Fi dev board attaches to the Flipper's GPIO. Firmware such as [ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder) can scan and send management frames. Marauder on ESP-IDF cannot transmit deauthentication frames. Alternatives such as GhostESP exist (see [section 5](#5-esp32-c3--ghostesp-wi-fible-testing)); the original [Ghost_ESP](https://github.com/Spooks4576/Ghost_ESP) is reportedly paused, so verify maintenance status.
 
 ### Do it safely (lab)
 
@@ -165,3 +165,47 @@ Optics can extend range, but line of sight remains required. Treat results as en
 > - Use only your own emitter and your own device in your own space.
 > - Do not aim IR at devices in shops, malls, stadiums, offices or other public places.
 > - Do not exceed safe LED current or look directly into high-power IR emitters.
+
+## 5. ESP32-C3 + GhostESP (Wi-Fi/BLE testing)
+
+Hands-on files: [gpio/esp32c3-ghostesp/](../gpio/esp32c3-ghostesp/). Educational purposes only, on your own equipment; read [ethics-and-legal.md](./ethics-and-legal.md) first.
+
+### What it teaches
+
+- How Wi-Fi access points and BLE devices announce themselves, and what a passive scan reveals.
+- How a microcontroller is controlled over a serial (UART) link from the Flipper.
+- How to read a command-line tool's help and tell passive commands from disruptive ones.
+
+### How it works
+
+An ESP32-C3 board runs GhostESP firmware (GPL-3.0). The Flipper's GPIO header connects to the ESP's UART at 3.3 V logic and 115200 baud, and the "Ghost ESP" Flipper app (or a serial console) sends text commands and shows the replies. The maintained fork is [jaylikesbunda/Ghost_ESP](https://github.com/jaylikesbunda/Ghost_ESP) with docs at [docs.ghostesp.net](https://docs.ghostesp.net); the original is reportedly archived, so verify current maintenance status. Command names vary by version: confirm with `help`.
+
+### Do it safely (lab)
+
+1. Use your own ESP32-C3 and an isolated router or hotspot you own, with no internet and no other clients.
+2. Flash the firmware from the project's own pages and wire it as described in [gpio/esp32c3-ghostesp/](../gpio/esp32c3-ghostesp/README.md). Verify the pins on your board; never put 5 V on a GPIO pin.
+3. Use only the passive commands in [commands/](../gpio/esp32c3-ghostesp/commands/README.md): scan and list networks and BLE advertisements, then compare with your own devices.
+4. Treat anything that connects to or records traffic as borderline: only on your own devices.
+
+### Reach & possibilities
+
+Radio scans reach beyond your room and show devices you do not own, so keep the work passive and the lab isolated. Scan results are observation only.
+
+### Enhancements
+
+- Parse the scan output into a table and track your own devices over time.
+- Compare the list of nearby BLE devices before and after you power your own gadgets on and off.
+
+### Defensive takeaways
+
+- Wi-Fi and BLE announcements are public; do not put secrets in network or device names.
+- Use WPA3 and protected management frames (802.11w), and monitor for rogue access points (WIDS).
+- Limit BLE advertising and remove unused pairings.
+
+### Boundaries
+
+> **Boundaries**
+> - Only your own ESP32-C3, devices and isolated network. Educational use only.
+> - Passive scanning and listing only. Never run deauthentication, beacon spam, rogue-portal, credential-capture, BLE spam/spoof, HID injection or jamming functions against anything you do not own.
+> - Jamming and deauthentication are illegal against others (for example US Communications Act Sec. 333, CFAA). See [ethics-and-legal.md](./ethics-and-legal.md#jamming-and-interference).
+> - Do not capture traffic on networks you do not own.

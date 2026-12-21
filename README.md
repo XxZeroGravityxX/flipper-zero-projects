@@ -33,6 +33,7 @@ It is aimed at hobbyists and students who are new to the Flipper Zero and to RF 
 | [apps/gpio_sensor_demo/](apps/gpio_sensor_demo/) | Minimal GPIO pulse-counter app skeleton, built with ufbt. |
 | [games/doom/](games/doom/) | Guide to the community Doom port for the Flipper (no code included). |
 | [apps/reef_runner/](apps/reef_runner/) | Original first-person raycaster game (Reef Runner), built with ufbt. |
+| [gpio/esp32c3-ghostesp/](gpio/esp32c3-ghostesp/) | Educational, own-equipment-only ESP32-C3 + GhostESP Wi-Fi/BLE guide with safe, passive command reference files. |
 
 ## Getting started
 
