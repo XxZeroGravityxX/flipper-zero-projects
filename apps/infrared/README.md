@@ -2,7 +2,7 @@
 
 A template and notes for capturing and organizing IR signals from devices you own.
 
-Docs: [01 Software and payloads](../docs/01-software-and-payloads.md#4-infrared-decoding-and-universal-remote) | [Ethics and legal](../docs/ethics-and-legal.md) | [Project README](../README.md)
+Docs: [01 Software and payloads](../../docs/01-software-and-payloads.md#4-infrared-decoding-and-universal-remote) | [Ethics and legal](../../docs/ethics-and-legal.md) | [Project README](../../README.md)
 
 ## Concepts
 
@@ -23,7 +23,7 @@ IR remotes modulate a carrier (typically about 38 kHz) with pulse timings. Commo
 - SD folder: `SD Card/infrared/` (the card is `/ext/` on the device).
 - Menu path: Infrared > Saved Remotes, or Infrared > Learn New Remote.
 - Safety: own remote and own device only; prefer Learn New Remote over the template.
-- Full steps: [Testing on a real Flipper: Infrared](../docs/testing-on-device.md#infrared).
+- Full steps: [Testing on a real Flipper: Infrared](../../docs/testing-on-device.md#infrared).
 
 ## Etiquette and legality
 

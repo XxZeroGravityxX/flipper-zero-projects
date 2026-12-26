@@ -31,8 +31,8 @@ Controls are described in the port's own README (not verified here). Expect the 
 
 ## Related in this repository
 
-- [Reef Runner](../../apps/reef_runner/): an original raycaster written for this repository, with a different theme, assets and level.
-- [Firmware and UI](../../docs/02-firmware-and-ui.md), section on retro games.
-- [Ethics and legal](../../docs/ethics-and-legal.md).
+- [apps/games/reef_runner/](../reef_runner/): an original raycaster written for this repository, with a different theme, assets and level.
+- [Firmware and UI](../../../docs/02-firmware-and-ui.md), section on retro games.
+- [Ethics and legal](../../../docs/ethics-and-legal.md).
 
-Back to the [main README](../../README.md).
+Back to the [main README](../../../README.md).

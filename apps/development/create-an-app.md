@@ -160,6 +160,6 @@ For apps with menus, text input or several screens, use the `ViewDispatcher` and
 
 ## Next steps
 
-- Read the larger examples in this repository: [GPIO Sensor Demo](../gpio_sensor_demo/) (pins) and [Reef Runner](../reef_runner/) (a game).
+- Read the larger examples in this repository: [GPIO Sensor Demo](../gpio/gpio_sensor_demo/) (pins) and [Reef Runner](../games/reef_runner/) (a game).
 - Follow the [official C tutorial](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/app_dev/app_dev_your_first_app_in_c.md).
 - To publish an app, read the [Flipper application catalog](https://github.com/flipperdevices/flipper-application-catalog) instructions.

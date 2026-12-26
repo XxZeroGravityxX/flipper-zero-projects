@@ -2,12 +2,12 @@
 
 Run GhostESP firmware on your own ESP32-C3 board and drive it from the Flipper over GPIO, to learn how Wi-Fi and BLE discovery works.
 
-Docs: [03 Hardware and GPIO](../../docs/03-hardware-and-gpio.md#5-esp32-c3--ghostesp-wi-fible-testing) | [Ethics and legal](../../docs/ethics-and-legal.md) | [Project README](../../README.md)
+Docs: [03 Hardware and GPIO](../../../docs/03-hardware-and-gpio.md#5-esp32-c3--ghostesp-wi-fible-testing) | [Ethics and legal](../../../docs/ethics-and-legal.md) | [Project README](../../../README.md)
 
 > **Educational purposes only. Personal equipment only.**
 > - Use this only on devices and networks you own, ideally an isolated router with no internet and no other clients.
 > - This project documents passive, listen-only commands. It does not teach attacks.
-> - Deauthentication, jamming, rogue portals, credential capture and BLE spam are illegal against anything you do not own. Read [ethics-and-legal.md](../../docs/ethics-and-legal.md) first.
+> - Deauthentication, jamming, rogue portals, credential capture and BLE spam are illegal against anything you do not own. Read [ethics-and-legal.md](../../../docs/ethics-and-legal.md) first.
 > - You are responsible for what you do with this knowledge. Do not use it against other people.
 
 ## Concepts
@@ -72,14 +72,14 @@ See [commands/](commands/README.md) for the safe, annotated lists.
 
 - Menu path: Applications > GPIO > Ghost ESP.
 - Safety: own equipment only, isolated network, USB power on the ESP, no 5 V on GPIO.
-- Full steps: [Testing on a real Flipper: ESP32-C3 + GhostESP](../../docs/testing-on-device.md#esp32-c3--ghostesp).
+- Full steps: [Testing on a real Flipper: ESP32-C3 + GhostESP](../../../docs/testing-on-device.md#esp32-c3--ghostesp).
 
 ## Boundaries
 
 - Only your own ESP32-C3, your own network and your own devices.
 - Passive scanning and listing only. Do not run deauthentication, beacon spam, karma/PineAP-style, flood, evil-portal, credential-capture, BLE spam/spoof, HID injection, Sub-GHz replay or IR jamming commands against anything you do not own.
 - Capturing traffic on networks you do not own is illegal in many places.
-- Jamming and interference are illegal (for example US Communications Act Sec. 333, and computer-misuse laws such as the US CFAA). See [ethics-and-legal.md](../../docs/ethics-and-legal.md#jamming-and-interference).
+- Jamming and interference are illegal (for example US Communications Act Sec. 333, and computer-misuse laws such as the US CFAA). See [ethics-and-legal.md](../../../docs/ethics-and-legal.md#jamming-and-interference).
 
 ## Defensive takeaways
 

@@ -1,6 +1,6 @@
 # GhostESP command reference (safe subset)
 
-Docs: [Project README](../README.md) | [Ethics and legal](../../../docs/ethics-and-legal.md)
+Docs: [Project README](../README.md) | [Ethics and legal](../../../../docs/ethics-and-legal.md)
 
 > **Educational purposes only. Personal equipment only.** These files are reference notes. Nothing here is executed automatically.
 
@@ -17,4 +17,4 @@ Type commands by hand into the Ghost ESP app console on the Flipper, or into a s
 
 - Only your own devices and an isolated network you own.
 - Only the commands listed in these files. The files also name the disruptive command families so you can recognise and avoid them; they give no usage.
-- Deauthentication, jamming, rogue portals, credential capture, BLE spam and similar are illegal against anything you do not own (for example US Communications Act Sec. 333, CFAA). See [ethics-and-legal.md](../../../docs/ethics-and-legal.md#jamming-and-interference).
+- Deauthentication, jamming, rogue portals, credential capture, BLE spam and similar are illegal against anything you do not own (for example US Communications Act Sec. 333, CFAA). See [ethics-and-legal.md](../../../../docs/ethics-and-legal.md#jamming-and-interference).

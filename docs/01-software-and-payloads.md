@@ -4,7 +4,7 @@ Docs index: [README.md](./README.md) | Ethics and legal: [ethics-and-legal.md](.
 
 Four protocol labs: USB-HID (BadUSB), NFC/NDEF, Sub-GHz and infrared. Each is own-equipment-only, run in a controlled environment, and aimed at understanding the protocol and learning to defend against its abuse. Matching defenses are summarized in [defensive-takeaways.md](./defensive-takeaways.md).
 
-Hands-on files: [BadUSB demo](../payloads/badusb/), [NFC NDEF tag](../nfc/), [Sub-GHz template](../subghz/), [infrared template](../infrared/).
+Hands-on files: [apps/payloads/badusb/](../apps/payloads/badusb/), [apps/nfc/](../apps/nfc/), [apps/subghz/](../apps/subghz/), [apps/infrared/](../apps/infrared/).
 
 ## 1. BadUSB / HID injection lab
 
@@ -21,7 +21,7 @@ The Flipper presents itself to a host as a USB Human Interface Device (a keyboar
 ### Do it safely (lab)
 
 1. Use a test computer you own, ideally a VM or spare laptop with nothing important on it.
-2. Use the benign payload [`payloads/badusb/benign-awareness-demo.txt`](../payloads/badusb/benign-awareness-demo.txt): it waits a moment, opens a text editor and types a short message.
+2. Use the benign payload [`apps/payloads/badusb/benign-awareness-demo.txt`](../apps/payloads/badusb/benign-awareness-demo.txt): it waits a moment, opens a text editor and types a short message.
 3. Before running, set the Bad USB layout on the Flipper (left button = Layout, default US English) to match the test computer's keyboard layout, or switch the computer to US temporarily. A mismatch garbles the typed characters. Then run it from the Flipper's BadUSB app, watch the result and note how quickly it happened. Step-by-step: [testing-on-device.md](./testing-on-device.md#badusb-demo).
 4. Repeat with your OS device-control or Group Policy rule enabled and observe the difference.
 
@@ -64,7 +64,7 @@ Phones read NDEF records from NFC tags. A Flipper can emulate a tag whose record
 
 ### Do it safely (lab)
 
-1. Create an NDEF URL tag that points to your own benign page (for example a page that says "this was a test tag"). Stock firmware has no on-device NDEF editor, so use [`nfc/make_ndef_url.py`](../nfc/make_ndef_url.py) to generate the `.nfc` file, then copy it to `SD Card/nfc/`. Example: `python -I nfc/make_ndef_url.py "https://your-own-page.example/test"`.
+1. Create an NDEF URL tag that points to your own benign page (for example a page that says "this was a test tag"). Stock firmware has no on-device NDEF editor, so use [`apps/nfc/make_ndef_url.py`](../apps/nfc/make_ndef_url.py) to generate the `.nfc` file, then copy it to `SD Card/nfc/`. Example: `python -I apps/nfc/make_ndef_url.py "https://your-own-page.example/test"`.
 2. Open NFC > Saved > your file > Emulate and tap it with your own test phone. Step-by-step: [testing-on-device.md](./testing-on-device.md#nfc-own-page-and-rickroll).
 3. Observe what the phone asks you before opening the link and where the link goes.
 4. Try reading an unknown tag you own, inspecting its record without opening the link.

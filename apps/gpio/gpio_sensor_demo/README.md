@@ -1,8 +1,8 @@
 # GPIO Sensor Demo
 
-A minimal Flipper app that reads one GPIO header pin as a digital input and shows its level and a rising-edge pulse count. It is a benign starting point for sensor projects such as a Geiger-module pulse counter or a bat detector with a digital output. See [03 Hardware and GPIO](../../docs/03-hardware-and-gpio.md#2-gpio-sensors-bat-detector-and-geiger-counter) for the concepts.
+A minimal Flipper app that reads one GPIO header pin as a digital input and shows its level and a rising-edge pulse count. It is a benign starting point for sensor projects such as a Geiger-module pulse counter or a bat detector with a digital output. See [03 Hardware and GPIO](../../../docs/03-hardware-and-gpio.md#2-gpio-sensors-bat-detector-and-geiger-counter) for the concepts.
 
-Docs: [Hardware and GPIO guide](../../docs/03-hardware-and-gpio.md) | [Ethics and legal](../../docs/ethics-and-legal.md) | [Project README](../../README.md)
+Docs: [Hardware and GPIO guide](../../../docs/03-hardware-and-gpio.md) | [Ethics and legal](../../../docs/ethics-and-legal.md) | [Project README](../../../README.md)
 
 ## What it does
 
@@ -28,7 +28,7 @@ This code is compile-checked with ufbt against release SDK 1.5.1 (API 88.2); not
 ```
 python -m pip install --user ufbt
 python -m ufbt update --channel=release
-cd apps/gpio_sensor_demo
+cd apps/gpio/gpio_sensor_demo
 python -m ufbt            # builds dist/gpio_sensor_demo.fap
 python -m ufbt launch     # builds, uploads and runs it (Flipper connected, qFlipper closed)
 ```
@@ -44,7 +44,7 @@ Official docs: [docs.flipper.net/zero](https://docs.flipper.net/zero) and the [f
 - SD folder: `SD Card/apps/GPIO/` (the card is `/ext/` on the device).
 - Menu path: Apps > GPIO > GPIO Sensor Demo.
 - Safety smoke test: a 1 kΩ resistor or jumper from pin 9 (3.3 V) to pin 7 shows HIGH; remove it to show LOW. Never use pin 1 (+5 V) on the input.
-- Full steps and wiring table: [Testing on a real Flipper: GPIO Sensor Demo](../../docs/testing-on-device.md#gpio-sensor-demo).
+- Full steps and wiring table: [Testing on a real Flipper: GPIO Sensor Demo](../../../docs/testing-on-device.md#gpio-sensor-demo).
 
 ## Boundaries
 

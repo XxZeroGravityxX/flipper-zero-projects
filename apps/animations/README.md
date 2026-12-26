@@ -2,7 +2,7 @@
 
 A skeleton for a custom Flipper dolphin animation pack. It is purely cosmetic and affects only your own device.
 
-Docs: [02 Firmware and UI](../docs/02-firmware-and-ui.md) | [Ethics and legal](../docs/ethics-and-legal.md) | [Project README](../README.md)
+Docs: [02 Firmware and UI](../../docs/02-firmware-and-ui.md) | [Ethics and legal](../../docs/ethics-and-legal.md) | [Project README](../../README.md)
 
 ## Files
 
@@ -33,7 +33,7 @@ Momentum asset packs use `SD Card/asset_packs/<Pack>/Anims` instead (fork-specif
 - SD folder: `SD Card/dolphin/` (plus one manifest entry). The card is `/ext/` on the device.
 - Where to look: the Flipper desktop (main screen), after a restart.
 - Safety: back up `dolphin/` first; one manifest header only; frames are required.
-- Full steps: [Testing on a real Flipper: Animations](../docs/testing-on-device.md#animations).
+- Full steps: [Testing on a real Flipper: Animations](../../docs/testing-on-device.md#animations).
 
 ## Boundaries
 

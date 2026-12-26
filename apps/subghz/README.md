@@ -2,7 +2,7 @@
 
 An annotated template and notes for studying signals from remotes you own.
 
-Docs: [01 Software and payloads](../docs/01-software-and-payloads.md#3-sub-ghz-capture-and-replay) | [Ethics and legal](../docs/ethics-and-legal.md) | [Project README](../README.md)
+Docs: [01 Software and payloads](../../docs/01-software-and-payloads.md#3-sub-ghz-capture-and-replay) | [Ethics and legal](../../docs/ethics-and-legal.md) | [Project README](../../README.md)
 
 ## Concepts
 
@@ -28,7 +28,7 @@ When you edit a capture by hand, keep the comment lines (starting with `#`) abov
 - SD folder: your captures are saved in `SD Card/subghz/`; the template is reference only.
 - Menu path: Sub-GHz > Read / Read RAW, then Sub-GHz > Saved.
 - Safety: practice receive-only first; transmit only your own capture to your own receiver; never Send the template.
-- Full steps: [Testing on a real Flipper: Sub-GHz](../docs/testing-on-device.md#sub-ghz).
+- Full steps: [Testing on a real Flipper: Sub-GHz](../../docs/testing-on-device.md#sub-ghz).
 
 ## Legality
 

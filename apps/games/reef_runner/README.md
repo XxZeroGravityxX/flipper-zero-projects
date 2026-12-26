@@ -44,7 +44,7 @@ If the app will not start or reports an "API mismatch", rebuild against the SDK 
 - SD folder: `SD Card/apps/Games/` (the card is `/ext/` on the device).
 - Menu path: Apps > Games > Reef Runner.
 - Expect a HUD with pearls, score and health; `Reef cleared!` on a win, `Stung out!` on a loss.
-- Full steps: [Testing on a real Flipper: Reef Runner](../../docs/testing-on-device.md#reef-runner).
+- Full steps: [Testing on a real Flipper: Reef Runner](../../../docs/testing-on-device.md#reef-runner).
 
 ## Ideas for enhancements
 
@@ -54,4 +54,4 @@ If the app will not start or reports an "API mismatch", rebuild against the SDK 
 - Timer and best-score saving to the SD card.
 - Sprites that are partially occluded per column instead of per center.
 
-See also the community [Doom port guide](../../games/doom/) and [Firmware and UI](../../docs/02-firmware-and-ui.md). Back to the [main README](../../README.md).
+See also the community [Doom port guide](../doom/) and [Firmware and UI](../../../docs/02-firmware-and-ui.md). Back to the [main README](../../../README.md).

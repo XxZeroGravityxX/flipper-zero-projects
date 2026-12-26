@@ -25,17 +25,17 @@ It is aimed at hobbyists and students who are new to the Flipper Zero and to RF 
 
 | Folder | What it contains |
 |---|---|
-| [payloads/badusb/](payloads/badusb/) | A harmless, labeled DuckyScript awareness demo for your own computer. |
-| [nfc/](nfc/) | Script, a sample `.nfc` file for your own page, `rickroll.nfc`, a joke tag, and `rickroll-landing.nfc` with its GitHub Pages landing page `nfc/landing/` (emulate it only toward your own phone, or a friend's who agreed to the joke). |
-| [subghz/](subghz/) | Annotated `.sub` template and notes for capturing your own remotes. |
-| [infrared/](infrared/) | `.ir` template and notes for your own remotes and IRDB. |
-| [animations/](animations/) | Scaffold for a custom animation asset pack (cosmetic; frames supplied by you). |
+| [apps/animations/](apps/animations/) | Scaffold for a custom animation asset pack (cosmetic; frames supplied by you). |
 | [apps/development/](apps/development/) | C and JavaScript development guides, examples and tools. |
 | [apps/development/apps/hello_world/](apps/development/apps/hello_world/) | Hello World app in C, built with ufbt. |
-| [apps/gpio_sensor_demo/](apps/gpio_sensor_demo/) | Minimal GPIO pulse-counter app skeleton, built with ufbt. |
-| [games/doom/](games/doom/) | Guide to the community Doom port for the Flipper (no code included). |
-| [apps/reef_runner/](apps/reef_runner/) | Original first-person raycaster game (Reef Runner), built with ufbt. |
-| [gpio/esp32c3-ghostesp/](gpio/esp32c3-ghostesp/) | Educational, own-equipment-only ESP32-C3 + GhostESP Wi-Fi/BLE guide with safe, passive command reference files. |
+| [apps/games/doom/](apps/games/doom/) | Guide to the community Doom port for the Flipper (no code included). |
+| [apps/games/reef_runner/](apps/games/reef_runner/) | Original first-person raycaster game (Reef Runner), built with ufbt. |
+| [apps/gpio/esp32c3-ghostesp/](apps/gpio/esp32c3-ghostesp/) | Educational, own-equipment-only ESP32-C3 + GhostESP Wi-Fi/BLE guide with safe, passive command reference files. |
+| [apps/gpio/gpio_sensor_demo/](apps/gpio/gpio_sensor_demo/) | Minimal GPIO pulse-counter app skeleton, built with ufbt. |
+| [apps/infrared/](apps/infrared/) | `.ir` template and notes for your own remotes and IRDB. |
+| [apps/nfc/](apps/nfc/) | Script, a sample `.nfc` file for your own page, `rickroll.nfc`, a joke tag, and instructions to generate `rickroll-landing.nfc` locally for the GitHub Pages landing page `apps/nfc/landing/` (emulate it only toward your own phone, or a friend's who agreed to the joke). |
+| [apps/payloads/badusb/](apps/payloads/badusb/) | A harmless, labeled DuckyScript awareness demo for your own computer. |
+| [apps/subghz/](apps/subghz/) | Annotated `.sub` template and notes for capturing your own remotes. |
 
 ## Getting started
 

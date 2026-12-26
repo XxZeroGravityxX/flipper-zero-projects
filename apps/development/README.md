@@ -11,7 +11,7 @@ Docs: [Create an app](create-an-app.md) | [Run your own scripts](running-scripts
 | Full hardware, UI and API access | C app (`.fap`) | [apps/hello_world/](apps/hello_world/) | Yes, on a PC with ufbt | [Create an app](create-an-app.md) |
 | Try an idea quickly, on the Flipper itself | JavaScript (`.js`, mJS) | [scripts/device/](scripts/device/) | No | [Run your own scripts](running-scripts.md) |
 | Upload and start a script from my PC | Python helper | [scripts/pc/run_js.py](scripts/pc/run_js.py) | No | [From the PC](running-scripts.md#run-a-script-from-the-pc) |
-| Type text or shortcuts on a computer I own | Bad USB (`.txt`) | [payloads/badusb/](../../payloads/badusb/) | No | [Bad USB guide](../../payloads/badusb/README.md) |
+| Type text or shortcuts on a computer I own | Bad USB (`.txt`) | [apps/payloads/badusb/](../payloads/badusb/) | No | [Bad USB guide](../payloads/badusb/README.md) |
 
 **C apps** compile on a PC into `.fap` packages with ufbt and have full access to the Flipper hardware, UI and firmware APIs.
 

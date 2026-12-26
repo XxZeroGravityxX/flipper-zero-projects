@@ -5,4 +5,5 @@ __pycache__/
 Thumbs.db
 dist/
 .vscode/
-apps/ghost_nearest/
+apps/gpio/custom_ghost_scan/
+apps/nfc/rickroll-landing.nfc

@@ -2,7 +2,7 @@
 
 A harmless DuckyScript that shows how quickly a USB "keyboard" can type on a computer. It only opens Notepad and types a message.
 
-Docs: [01 Software and payloads](../../docs/01-software-and-payloads.md) | [Ethics and legal](../../docs/ethics-and-legal.md) | [Project README](../../README.md)
+Docs: [01 Software and payloads](../../../docs/01-software-and-payloads.md) | [Ethics and legal](../../../docs/ethics-and-legal.md) | [Project README](../../../README.md)
 
 ## Concepts
 
@@ -32,7 +32,7 @@ Platform notes:
 - SD folder: `SD Card/badusb/` (the card is `/ext/` on the device).
 - Menu path: Main Menu > Bad USB > `benign-awareness-demo.txt`.
 - Safety: own test PC or VM only; unplug the cable to stop.
-- Full steps: [Testing on a real Flipper: BadUSB](../../docs/testing-on-device.md#badusb-demo).
+- Full steps: [Testing on a real Flipper: BadUSB](../../../docs/testing-on-device.md#badusb-demo).
 
 ## Boundaries
 
