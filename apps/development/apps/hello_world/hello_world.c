@@ -3,7 +3,7 @@
  *
  * The smallest useful Flipper Zero app: it draws text, reacts to buttons and
  * gives back everything it took from the system before it exits. Walkthrough:
- * ../create-an-app.md
+ * ../../create-an-app.md
  */
 
 #include <furi.h>

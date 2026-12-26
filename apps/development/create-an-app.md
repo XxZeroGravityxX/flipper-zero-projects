@@ -2,7 +2,7 @@
 
 [Back to App development](README.md) | [Run your own scripts](running-scripts.md)
 
-A Flipper app is a small C program that you compile on a PC into one `.fap` file (Flipper App Package). The Flipper loads that file from the SD card into memory and runs it. This guide uses [hello_world/](hello_world/) as the example.
+A Flipper app is a small C program that you compile on a PC into one `.fap` file (Flipper App Package). The Flipper loads that file from the SD card into memory and runs it. This guide uses [hello_world/](apps/hello_world/) as the example.
 
 ## What you need
 
@@ -92,14 +92,14 @@ cd my_app
 python -m ufbt create APPID=my_app
 ```
 
-Or copy [hello_world/](hello_world/), then rename the files, the `appid`, the `entry_point`, the `fap_icon` and the C function.
+Or copy [hello_world/](apps/hello_world/), then rename the files, the `appid`, the `entry_point`, the `fap_icon` and the C function.
 
 For code completion and build shortcuts in VS Code, also run `python -m ufbt vscode_dist`.
 
 ### 4. Build
 
 ```
-cd app-development/hello_world
+cd apps/development/apps/hello_world
 python -m ufbt
 ```
 
@@ -160,6 +160,6 @@ For apps with menus, text input or several screens, use the `ViewDispatcher` and
 
 ## Next steps
 
-- Read the larger examples in this repository: [GPIO Sensor Demo](../apps/gpio_sensor_demo/) (pins) and [Reef Runner](../apps/reef_runner/) (a game).
+- Read the larger examples in this repository: [GPIO Sensor Demo](../gpio_sensor_demo/) (pins) and [Reef Runner](../reef_runner/) (a game).
 - Follow the [official C tutorial](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/app_dev/app_dev_your_first_app_in_c.md).
 - To publish an app, read the [Flipper application catalog](https://github.com/flipperdevices/flipper-application-catalog) instructions.

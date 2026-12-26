@@ -35,7 +35,7 @@ Close qFlipper first. Only one program can use the USB connection. Leave any app
 ### Option A: the helper in this folder
 
 ```
-cd app-development/scripts/pc
+cd apps/development/scripts/pc
 python -m pip install --user pyserial
 python run_js.py ../device/hello_world.js
 ```
@@ -115,4 +115,4 @@ Module reference: [JavaScript documentation](https://developer.flipper.net/flipp
 
 ## Boundaries
 
-Read a script before you run it, above all one from the internet. Run Bad USB scripts only on computers you own. See [Ethics and legal](../docs/ethics-and-legal.md).
+Read a script before you run it, above all one from the internet. Run Bad USB scripts only on computers you own. See [Ethics and legal](../../docs/ethics-and-legal.md).

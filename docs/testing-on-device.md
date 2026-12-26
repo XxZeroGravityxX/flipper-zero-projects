@@ -54,7 +54,7 @@ Catalog apps (for example a Doom port, if it is listed) are installed with the F
 | `animations/sample_pack/` | `SD Card/dolphin/` (plus one manifest entry) | Shown on the desktop (main screen) |
 | built `gpio_sensor_demo.fap` | `SD Card/apps/GPIO/` | Apps > GPIO |
 | built `hello_world.fap` | `SD Card/apps/Examples/` | Apps > Examples |
-| `app-development/scripts/device/*.js` | `SD Card/apps/Scripts/` | Apps > Scripts |
+| `apps/development/scripts/device/*.js` | `SD Card/apps/Scripts/` | Apps > Scripts |
 | built `reef_runner.fap` | `SD Card/apps/Games/` | Apps > Games |
 | `gpio/esp32c3-ghostesp/commands/*` | Not copied: reference notes to read while typing commands | Apps > GPIO > Ghost ESP (catalog app) |
 
@@ -217,14 +217,14 @@ Per firmware source, official firmware reads external animations from `SD Card/d
 
 ### Hello World app and scripts
 
-Files: [app-development/](../app-development/)
+Files: [app development guides and scripts](../apps/development/) and [Hello World app](../apps/development/apps/hello_world/)
 
 **Prerequisites.** For the app, the `.fap` built as described in [Step 1](#build-the-apps-with-ufbt). The scripts need no build.
 
 **Steps**
 1. Script: copy `hello_world.js` and `hello_gui.js` to `SD Card/apps/Scripts/`, then start them from Apps > Scripts.
-2. Script from the PC: close qFlipper and follow [Run a script from the PC](../app-development/running-scripts.md#run-a-script-from-the-pc).
-3. App: run `python -m ufbt launch` in `app-development/hello_world/`, or copy the `.fap` to `SD Card/apps/Examples/`.
+2. Script from the PC: close qFlipper and follow [Run a script from the PC](../apps/development/running-scripts.md#run-a-script-from-the-pc).
+3. App: run `python -m ufbt launch` in `apps/development/apps/hello_world/`, or copy the `.fap` to `SD Card/apps/Examples/`.
 
 **Expected result.** The script prints a greeting and blinks the LED green. The app shows "Hello, World!" and counts OK presses.
 
@@ -232,7 +232,7 @@ Files: [app-development/](../app-development/)
 
 **Stop / undo.** Press Back. Delete the files from the SD card to remove them.
 
-**Troubleshooting.** See the tables in [Create an app](../app-development/create-an-app.md#if-something-goes-wrong) and [Run your own scripts](../app-development/running-scripts.md#if-something-goes-wrong).
+**Troubleshooting.** See the tables in [Create an app](../apps/development/create-an-app.md#if-something-goes-wrong) and [Run your own scripts](../apps/development/running-scripts.md#if-something-goes-wrong).
 
 ### GPIO Sensor Demo
 
