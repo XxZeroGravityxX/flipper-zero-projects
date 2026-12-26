@@ -4,7 +4,7 @@ Docs index: [README.md](./README.md) | Ethics and legal: [ethics-and-legal.md](.
 
 Hardware add-ons and GPIO experiments: Wi-Fi/ESP32 beacon study, sensors, motion-controlled HID and IR optics. Previous: [02-firmware-and-ui.md](./02-firmware-and-ui.md). Next: [defensive-takeaways.md](./defensive-takeaways.md).
 
-Hands-on files: [GPIO sensor demo app](../apps/gpio_sensor_demo/).
+Hands-on files: [apps/gpio/gpio_sensor_demo/](../apps/gpio/gpio_sensor_demo/).
 
 ## 1. Wi-Fi / ESP32 beacon research
 
@@ -168,7 +168,7 @@ Optics can extend range, but line of sight remains required. Treat results as en
 
 ## 5. ESP32-C3 + GhostESP (Wi-Fi/BLE testing)
 
-Hands-on files: [gpio/esp32c3-ghostesp/](../gpio/esp32c3-ghostesp/). Educational purposes only, on your own equipment; read [ethics-and-legal.md](./ethics-and-legal.md) first.
+Hands-on files: [apps/gpio/esp32c3-ghostesp/](../apps/gpio/esp32c3-ghostesp/). Educational purposes only, on your own equipment; read [ethics-and-legal.md](./ethics-and-legal.md) first.
 
 ### What it teaches
 
@@ -183,8 +183,8 @@ An ESP32-C3 board runs GhostESP firmware (GPL-3.0). The Flipper's GPIO header co
 ### Do it safely (lab)
 
 1. Use your own ESP32-C3 and an isolated router or hotspot you own, with no internet and no other clients.
-2. Flash the firmware from the project's own pages and wire it as described in [gpio/esp32c3-ghostesp/](../gpio/esp32c3-ghostesp/README.md). Verify the pins on your board; never put 5 V on a GPIO pin.
-3. Use only the passive commands in [commands/](../gpio/esp32c3-ghostesp/commands/README.md): scan and list networks and BLE advertisements, then compare with your own devices.
+2. Flash the firmware from the project's own pages and wire it as described in [apps/gpio/esp32c3-ghostesp/](../apps/gpio/esp32c3-ghostesp/README.md). Verify the pins on your board; never put 5 V on a GPIO pin.
+3. Use only the passive commands in [commands/](../apps/gpio/esp32c3-ghostesp/commands/README.md): scan and list networks and BLE advertisements, then compare with your own devices.
 4. Treat anything that connects to or records traffic as borderline: only on your own devices.
 
 ### Reach & possibilities

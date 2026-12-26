@@ -47,18 +47,20 @@ Catalog apps (for example a Doom port, if it is listed) are installed with the F
 
 | Repo file | SD card folder | Flipper menu |
 |---|---|---|
-| `payloads/badusb/benign-awareness-demo.txt` | `SD Card/badusb/` | Bad USB |
-| `nfc/*.nfc` | `SD Card/nfc/` | NFC > Saved |
-| `subghz/templates/*.sub` | Reference only. Your own captures live in `SD Card/subghz/` | Sub-GHz > Saved |
-| `infrared/templates/*.ir` | `SD Card/infrared/` | Infrared > Saved Remotes |
-| `animations/sample_pack/` | `SD Card/dolphin/` (plus one manifest entry) | Shown on the desktop (main screen) |
+| `apps/payloads/badusb/benign-awareness-demo.txt` | `SD Card/badusb/` | Bad USB |
+| `apps/nfc/*.nfc` | `SD Card/nfc/` | NFC > Saved |
+| `apps/subghz/templates/*.sub` | Reference only. Your own captures live in `SD Card/subghz/` | Sub-GHz > Saved |
+| `apps/infrared/templates/*.ir` | `SD Card/infrared/` | Infrared > Saved Remotes |
+| `apps/animations/sample_pack/` | `SD Card/dolphin/` (plus one manifest entry) | Shown on the desktop (main screen) |
 | built `gpio_sensor_demo.fap` | `SD Card/apps/GPIO/` | Apps > GPIO |
+| built `hello_world.fap` | `SD Card/apps/Examples/` | Apps > Examples |
+| `apps/development/scripts/device/*.js` | `SD Card/apps/Scripts/` | Apps > Scripts |
 | built `reef_runner.fap` | `SD Card/apps/Games/` | Apps > Games |
-| `gpio/esp32c3-ghostesp/commands/*` | Not copied: reference notes to read while typing commands | Apps > GPIO > Ghost ESP (catalog app) |
+| `apps/gpio/esp32c3-ghostesp/commands/*` | Not copied: reference notes to read while typing commands | Apps > GPIO > Ghost ESP (catalog app) |
 
 ### Build the apps with ufbt
 
-Only needed for the apps (`gpio_sensor_demo`, `reef_runner`, Doom). The built `.fap` files are not stored in the repository (`dist/` is ignored), so you build them yourself.
+Only needed for the apps (`hello_world`, `gpio_sensor_demo`, `reef_runner`, Doom). The built `.fap` files are not stored in the repository (`dist/` is ignored), so you build them yourself.
 
 1. Install Python 3 on your PC.
 2. Install ufbt: `python -m pip install --user ufbt`. Use `python -m ufbt` (not just `ufbt`) because a `--user` install is often not on your PATH on Windows. `py -m ufbt` also works on Windows. On macOS and Linux use `python3`.
@@ -76,7 +78,7 @@ If the app will not start and you see an "API mismatch" style message, the app w
 
 ### BadUSB demo
 
-Files: [payloads/badusb/](../payloads/badusb/)
+Files: [apps/payloads/badusb/](../apps/payloads/badusb/)
 
 **Prerequisites**
 - A computer you own, ideally a VM or spare PC with nothing important open.
@@ -110,7 +112,7 @@ Files: [payloads/badusb/](../payloads/badusb/)
 
 ### NFC: own page and Rickroll
 
-Files: [nfc/](../nfc/)
+Files: [apps/nfc/](../apps/nfc/)
 
 **Prerequisites**
 - Your own phone with NFC turned on and the screen unlocked.
@@ -120,22 +122,22 @@ Files: [nfc/](../nfc/)
 1. Copy `own-page-ndef.nfc` (placeholder page `https://example.com/my-own-page`) or `rickroll.nfc` to `SD Card/nfc/`.
 2. To make a file for your own page, run the generator from the repository root. On macOS and Linux use `python3`, on Windows `python` or `py`:
    ```
-   python -I nfc/make_ndef_url.py "https://your-own-page.example/test"
+   python -I apps/nfc/make_ndef_url.py "https://your-own-page.example/test"
    ```
-   The default output is `nfc/own-page-ndef.nfc`. To pick the file name add it as a second argument.
+   The default output is `apps/nfc/own-page-ndef.nfc`. To pick the file name add it as a second argument.
 3. On the Flipper open NFC > Saved > your file > Emulate.
 4. Hold the phone's NFC area flat against the back of the Flipper. Keep it still for a few seconds.
 5. Press Back on the Flipper to stop emulating.
 
 **Landing-page variant (`rickroll-landing.nfc`).**
-1. Enable GitHub Pages first (see [nfc/README.md](../nfc/README.md#rickroll-landing-page-github-pages)): Settings > Pages > Deploy from a branch > `main` > `/ (root)`.
-2. Open `https://xxzerogravityxx.github.io/flipper-zero-projects/nfc/landing/` in a browser to confirm it loads.
-3. Copy `nfc/rickroll-landing.nfc` to `SD Card/nfc/`.
+1. Enable GitHub Pages first (see [apps/nfc/README.md](../apps/nfc/README.md#rickroll-landing-page-github-pages)): Settings > Pages > Deploy from a branch > `main` > `/ (root)`.
+2. Open `https://xxzerogravityxx.github.io/flipper-zero-projects/apps/nfc/landing/` in a browser to confirm it loads.
+3. Generate `rickroll-landing.nfc` locally with `apps/nfc/make_ndef_url.py`, then copy the generated file to `SD Card/nfc/`.
 4. On the Flipper open NFC > Saved > rickroll-landing > Emulate, and tap your phone.
 
 Expected: the phone offers or opens the github.io page, which shows an animated dolphin and the message. The page tries to play the cover automatically. Most phones block sound until you touch the page, so the first tap or scroll starts it; the Stop button turns it off. The mp3 (about 2.7 MB) now loads when the page opens. It plays the included 8-bit cover (Chips 'N Cellos, CC BY-NC-SA 3.0, credited under the button) and falls back to the original tune, with the status "Playing the original tune (no cover added yet)", only if `tune.mp3` fails to load (sound needs a tap and the phone not on silent; the iPhone ring/silent switch mutes Web Audio). The real video is further down and may show an ad first.
 
-To replace the tune, see [nfc/README.md](../nfc/README.md#add-your-own-rickroll-cover-optional); the credit line is already visible, so edit it.
+To replace the tune, see [apps/nfc/README.md](../apps/nfc/README.md#add-your-own-rickroll-cover-optional); the credit line is already visible, so edit it.
 
 **Expected result.** Android may open the link directly. iOS shows a notification banner you tap to open the link. The link is the URL you put in the file.
 
@@ -149,7 +151,7 @@ Landing page: a 404 means Pages is not enabled or deployed yet, or the URL is wr
 
 ### Sub-GHz
 
-Files: [subghz/](../subghz/)
+Files: [apps/subghz/](../apps/subghz/)
 
 **Prerequisites**
 - Your own remote and your own receiver.
@@ -171,7 +173,7 @@ Files: [subghz/](../subghz/)
 
 ### Infrared
 
-Files: [infrared/](../infrared/)
+Files: [apps/infrared/](../apps/infrared/)
 
 **Prerequisites.** A device and remote that you own.
 
@@ -190,7 +192,7 @@ Files: [infrared/](../infrared/)
 
 ### Animations
 
-Files: [animations/](../animations/)
+Files: [apps/animations/](../apps/animations/)
 
 **Prerequisites**
 - Frames made by you. The sample pack ships without frames, so it cannot be tested until you add them.
@@ -198,7 +200,7 @@ Files: [animations/](../animations/)
 
 **Steps**
 1. Back up `SD Card/dolphin/` (download it in qFlipper's File manager, or use Advanced controls > Backup).
-2. Make frames `frame_0.bm` to `frame_{N-1}.bm`, where N = Passive frames + Active frames. See [animations/README.md](../animations/README.md).
+2. Make frames `frame_0.bm` to `frame_{N-1}.bm`, where N = Passive frames + Active frames. See [apps/animations/README.md](../apps/animations/README.md).
 3. Copy the folder `sample_pack/` into `SD Card/dolphin/`.
 4. Open the existing `SD Card/dolphin/manifest.txt` and append only the entry block (the `Name` to `Weight` lines) from `sample_pack/manifest.txt`. Never add a second `Filetype` or `Version` header.
 5. Restart the Flipper. The animation may show on the desktop after some time, depending on level and mood.
@@ -213,9 +215,28 @@ Per firmware source, official firmware reads external animations from `SD Card/d
 
 **Troubleshooting.** Desktop crash or no animation: a frame file is missing or the manifest has a duplicate header. A firmware update may overwrite `dolphin/` (unverified), so keep your copy in the repository.
 
+### Hello World app and scripts
+
+Files: [app development guides and scripts](../apps/development/) and [Hello World app](../apps/development/apps/hello_world/)
+
+**Prerequisites.** For the app, the `.fap` built as described in [Step 1](#build-the-apps-with-ufbt). The scripts need no build.
+
+**Steps**
+1. Script: copy `hello_world.js` and `hello_gui.js` to `SD Card/apps/Scripts/`, then start them from Apps > Scripts.
+2. Script from the PC: close qFlipper and follow [Run a script from the PC](../apps/development/running-scripts.md#run-a-script-from-the-pc).
+3. App: run `python -m ufbt launch` in `apps/development/apps/hello_world/`, or copy the `.fap` to `SD Card/apps/Examples/`.
+
+**Expected result.** The script prints a greeting and blinks the LED green. The app shows "Hello, World!" and counts OK presses.
+
+**Safety check.** None beyond the normal: nothing here uses radio or GPIO.
+
+**Stop / undo.** Press Back. Delete the files from the SD card to remove them.
+
+**Troubleshooting.** See the tables in [Create an app](../apps/development/create-an-app.md#if-something-goes-wrong) and [Run your own scripts](../apps/development/running-scripts.md#if-something-goes-wrong).
+
 ### GPIO Sensor Demo
 
-Files: [apps/gpio_sensor_demo/](../apps/gpio_sensor_demo/)
+Files: [apps/gpio/gpio_sensor_demo/](../apps/gpio/gpio_sensor_demo/)
 
 **Prerequisites.** The `.fap` built as described in [Step 1](#build-the-apps-with-ufbt) and installed to `SD Card/apps/GPIO/`. A jumper wire and a 1 kΩ resistor, or a sensor you own.
 
@@ -246,12 +267,12 @@ Never connect a signal to pin 1 (+5 V). Pins use 3.3 V logic, carry at most 20 m
 
 ### Reef Runner
 
-Files: [apps/reef_runner/](../apps/reef_runner/)
+Files: [apps/games/reef_runner/](../apps/games/reef_runner/)
 
 **Prerequisites.** The `.fap` built as described in [Step 1](#build-the-apps-with-ufbt).
 
 **Steps**
-1. Build: `python -m ufbt` in `apps/reef_runner/`.
+1. Build: `python -m ufbt` in `apps/games/reef_runner/`.
 2. Install: `python -m ufbt launch` (Flipper connected, qFlipper closed), or copy `dist/reef_runner.fap` to `SD Card/apps/Games/`.
 3. Start it: Apps > Games > Reef Runner.
 4. Controls: Up and Down move, Left and Right turn, OK shoots, Back exits.
@@ -266,13 +287,13 @@ Files: [apps/reef_runner/](../apps/reef_runner/)
 
 ### Doom (community port)
 
-Files: [games/doom/](../games/doom/) (a guide only, no code)
+Files: [apps/games/doom/](../apps/games/doom/) (a guide only, no code)
 
 **Prerequisites.** You build a third-party app, so review its source and license first.
 
 **Steps**
 1. Check whether the port is listed in the Flipper mobile app or [Flipper Lab](https://lab.flipper.net). Verify, it may not be.
-2. Otherwise clone the repository named in [games/doom/README.md](../games/doom/README.md), read the source, then build it with `python -m ufbt` (see Step 1).
+2. Otherwise clone the repository named in [apps/games/doom/README.md](../apps/games/doom/README.md), read the source, then build it with `python -m ufbt` (see Step 1).
 3. Copy the `.fap` to `SD Card/apps/Games/` or use `python -m ufbt launch`.
 4. Start it from Apps > Games.
 
@@ -286,12 +307,12 @@ Files: [games/doom/](../games/doom/) (a guide only, no code)
 
 ### ESP32-C3 + GhostESP
 
-Files: [gpio/esp32c3-ghostesp/](../gpio/esp32c3-ghostesp/)
+Files: [apps/gpio/esp32c3-ghostesp/](../apps/gpio/esp32c3-ghostesp/)
 
 Educational purposes only. Own equipment and an isolated network only. This section has not been verified on hardware.
 
 **Prerequisites**
-- Your own ESP32-C3 board flashed with GhostESP (see [the project README](../gpio/esp32c3-ghostesp/README.md)) and three jumper wires.
+- Your own ESP32-C3 board flashed with GhostESP (see [the project README](../apps/gpio/esp32c3-ghostesp/README.md)) and three jumper wires.
 - The "Ghost ESP" app installed from the Flipper catalog, or a sideloaded `.fap`.
 - An isolated router or hotspot you own, and your own BLE devices.
 
@@ -299,8 +320,8 @@ Educational purposes only. Own equipment and an isolated network only. This sect
 1. Wire TX, RX and GND as in the project README. Power the ESP32-C3 from its own USB cable. Verify the pins on your board.
 2. Start the app: Applications > GPIO > Ghost ESP.
 3. Send `help` and check which commands your firmware lists.
-4. Run a passive scan from [commands/wifi-scan-safe.txt](../gpio/esp32c3-ghostesp/commands/wifi-scan-safe.txt), for example `scanap` then `list`.
-5. Run a passive BLE scan from [commands/ble-scan-safe.txt](../gpio/esp32c3-ghostesp/commands/ble-scan-safe.txt), for example `blescan`.
+4. Run a passive scan from [commands/wifi-scan-safe.txt](../apps/gpio/esp32c3-ghostesp/commands/wifi-scan-safe.txt), for example `scanap` then `list`.
+5. Run a passive BLE scan from [commands/ble-scan-safe.txt](../apps/gpio/esp32c3-ghostesp/commands/ble-scan-safe.txt), for example `blescan`.
 6. Send `stop` when done.
 
 **Expected result.** Your own SSID shows up in the Wi-Fi list, and your own BLE devices in the BLE list. Not yet verified on hardware.
@@ -329,6 +350,7 @@ These items are not yet proven on hardware. If you test them, please note the re
 
 - [ ] The generated `.nfc` files load on your firmware and the phone opens the right URL.
 - [ ] The block 0 bytes (UID, BCC, SAK, ATQA order) in the generated `.nfc` file match what a saved Mifare Classic 1K shows.
+- [ ] Hello World: the app text fits the screen, OK counts and blinks, Back exits; both scripts run from Apps > Scripts and `run_js.py` runs one over USB.
 - [ ] Reef Runner: the HUD fits the screen and the game speed feels right.
 - [ ] An animation pack with real frames plays on the desktop.
 - [ ] The GPIO Sensor Demo smoke test shows HIGH and LOW as described.
