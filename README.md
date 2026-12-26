@@ -30,6 +30,7 @@ It is aimed at hobbyists and students who are new to the Flipper Zero and to RF 
 | [subghz/](subghz/) | Annotated `.sub` template and notes for capturing your own remotes. |
 | [infrared/](infrared/) | `.ir` template and notes for your own remotes and IRDB. |
 | [animations/](animations/) | Scaffold for a custom animation asset pack (cosmetic; frames supplied by you). |
+| [app-development/](app-development/) | Start here to write your own software: guides, a Hello World app in C, JavaScript examples and a tool to run scripts from a PC. |
 | [apps/gpio_sensor_demo/](apps/gpio_sensor_demo/) | Minimal GPIO pulse-counter app skeleton, built with ufbt. |
 | [games/doom/](games/doom/) | Guide to the community Doom port for the Flipper (no code included). |
 | [apps/reef_runner/](apps/reef_runner/) | Original first-person raycaster game (Reef Runner), built with ufbt. |

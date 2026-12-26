@@ -53,12 +53,14 @@ Catalog apps (for example a Doom port, if it is listed) are installed with the F
 | `infrared/templates/*.ir` | `SD Card/infrared/` | Infrared > Saved Remotes |
 | `animations/sample_pack/` | `SD Card/dolphin/` (plus one manifest entry) | Shown on the desktop (main screen) |
 | built `gpio_sensor_demo.fap` | `SD Card/apps/GPIO/` | Apps > GPIO |
+| built `hello_world.fap` | `SD Card/apps/Examples/` | Apps > Examples |
+| `app-development/scripts/device/*.js` | `SD Card/apps/Scripts/` | Apps > Scripts |
 | built `reef_runner.fap` | `SD Card/apps/Games/` | Apps > Games |
 | `gpio/esp32c3-ghostesp/commands/*` | Not copied: reference notes to read while typing commands | Apps > GPIO > Ghost ESP (catalog app) |
 
 ### Build the apps with ufbt
 
-Only needed for the apps (`gpio_sensor_demo`, `reef_runner`, Doom). The built `.fap` files are not stored in the repository (`dist/` is ignored), so you build them yourself.
+Only needed for the apps (`hello_world`, `gpio_sensor_demo`, `reef_runner`, Doom). The built `.fap` files are not stored in the repository (`dist/` is ignored), so you build them yourself.
 
 1. Install Python 3 on your PC.
 2. Install ufbt: `python -m pip install --user ufbt`. Use `python -m ufbt` (not just `ufbt`) because a `--user` install is often not on your PATH on Windows. `py -m ufbt` also works on Windows. On macOS and Linux use `python3`.
@@ -213,6 +215,25 @@ Per firmware source, official firmware reads external animations from `SD Card/d
 
 **Troubleshooting.** Desktop crash or no animation: a frame file is missing or the manifest has a duplicate header. A firmware update may overwrite `dolphin/` (unverified), so keep your copy in the repository.
 
+### Hello World app and scripts
+
+Files: [app-development/](../app-development/)
+
+**Prerequisites.** For the app, the `.fap` built as described in [Step 1](#build-the-apps-with-ufbt). The scripts need no build.
+
+**Steps**
+1. Script: copy `hello_world.js` and `hello_gui.js` to `SD Card/apps/Scripts/`, then start them from Apps > Scripts.
+2. Script from the PC: close qFlipper and follow [Run a script from the PC](../app-development/running-scripts.md#run-a-script-from-the-pc).
+3. App: run `python -m ufbt launch` in `app-development/hello_world/`, or copy the `.fap` to `SD Card/apps/Examples/`.
+
+**Expected result.** The script prints a greeting and blinks the LED green. The app shows "Hello, World!" and counts OK presses.
+
+**Safety check.** None beyond the normal: nothing here uses radio or GPIO.
+
+**Stop / undo.** Press Back. Delete the files from the SD card to remove them.
+
+**Troubleshooting.** See the tables in [Create an app](../app-development/create-an-app.md#if-something-goes-wrong) and [Run your own scripts](../app-development/running-scripts.md#if-something-goes-wrong).
+
 ### GPIO Sensor Demo
 
 Files: [apps/gpio_sensor_demo/](../apps/gpio_sensor_demo/)
@@ -329,6 +350,7 @@ These items are not yet proven on hardware. If you test them, please note the re
 
 - [ ] The generated `.nfc` files load on your firmware and the phone opens the right URL.
 - [ ] The block 0 bytes (UID, BCC, SAK, ATQA order) in the generated `.nfc` file match what a saved Mifare Classic 1K shows.
+- [ ] Hello World: the app text fits the screen, OK counts and blinks, Back exits; both scripts run from Apps > Scripts and `run_js.py` runs one over USB.
 - [ ] Reef Runner: the HUD fits the screen and the game speed feels right.
 - [ ] An animation pack with real frames plays on the desktop.
 - [ ] The GPIO Sensor Demo smoke test shows HIGH and LOW as described.

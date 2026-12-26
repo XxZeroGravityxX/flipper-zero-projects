@@ -19,6 +19,8 @@ This folder holds all long-form guides for the Flipper Zero security-education l
 | 7 | [defensive-takeaways.md](./defensive-takeaways.md) | Experiment-to-defense matrix and blue-team toolkit. |
 | 8 | [roadmap.md](./roadmap.md) | Phased checklist from setup to defense projects. |
 
+To write your own app or script, see [App development](../app-development/README.md).
+
 ## Conventions used in the guides
 
 - Sensitive sections use the same subsections: What it teaches, How it works, Do it safely (lab), Reach & possibilities, Enhancements, Defensive takeaways, Boundaries.
